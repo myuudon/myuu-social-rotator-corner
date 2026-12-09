@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corner Social Rotator - from myuu</title>
+  <title>A Social Banner Rotator - Corner Ver - from myuu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&family=Inter:wght@300..800&family=Noto+Sans+JP:wght@400;700&family=Nunito:wght@300..900&family=Orbitron:wght@400..900&family=Quicksand:wght@300..700&family=Share+Tech+Mono&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Fredoka:wght@300..700&amp;family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@300..800&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Nunito:wght@300..900&amp;family=Orbitron:wght@400..900&amp;family=Quicksand:wght@300..700&amp;family=Share+Tech+Mono&amp;family=Sniglet:wght@400;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       /* Palette tokens */
@@ -14,11 +14,11 @@
       --bg-light: #fff4f3;
       --bg-sidebar-dark: #171c26;
       --bg-sidebar-light: #fefbf7;
-      --bg-card: #ffcdc94d;
+      --bg-card: #ffcdc97d;
       --bg-card-hover: #ffcdc975;
       --border: #bc8984;
       --border-light: #e8c4c1;
-      --text: #704a44;
+      --text: #c96353;
       --text-muted: #b32813;
       --brand: #ffa5a5;
       --brand-hover: #ffbebe;
@@ -728,7 +728,7 @@
       gap: 10px;
       background-color: var(--card-bg, #606497);
       border: var(--card-border-width, 1px) solid var(--card-border-color, #6e73aa);
-      box-shadow: 0 0 var(--card-glow, 8px) var(--card-border-color, #6e73aa), 0 8px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 0 var(--card-glow, 8px) var(--card-border-color, #6e73aa), 0 var(--card-shadow-y, 8px) var(--card-shadow-blur, 24px) rgba(0,0,0,var(--card-shadow-opacity, 0.35));
       transform: scale(var(--card-scale, 1.1));
       transform-origin: inherit;
       overflow: hidden;
@@ -864,10 +864,7 @@
       border-radius: var(--radius-val, 24px) 0px var(--radius-val, 24px) var(--radius-val, 24px);
     }
 
-    /* 4. Sharp Cyber Square (0px border radius, crisp geometric look) */
-    .shape-square .corner-social-card {
-      border-radius: 0px !important;
-    }
+
 
     /* 5. Cyber Chamfer (Angled Sliced Corners) */
     .shape-chamfer.pos-bottom-left .corner-social-card {
@@ -1315,6 +1312,20 @@
       font-size: 0.72rem;
       margin-bottom: 3px;
     }
+	
+	 /* Modal Setup Detailed */
+    .setup-guide-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .setup-steps {
+      list-style-type: none;
+    }
+
   </style>
 </head>
 <body>
@@ -1324,17 +1335,17 @@
     <div class="brand-title">
       <span class="brand-title-icon">📐</span>
       <div class="brand-title-text">
-        <h1>This is a ~Social Media Rotator~ Corner Edition<sup>from myuu</sup></h1>
-        <span>A simple social media rotator for corners!</span>
+        <h1>This is a ~Social Media Rotator, Corner Ver~ <sup>from myuu</sup></h1>
+        <span>A simple social media rotator, this time on corners!</span>
       </div>
-      <span class="badge">Ver 1</span>
+      <span class="badge">Ver 1.1</span>
     </div>
     <div class="header-actions">
       <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download as ready-to-use HTML file">
         <span>📥</span> Download .HTML
       </button>
       <button class="btn btn-secondary" onclick="toggleSetupModal()" title="View OBS Studio Setup Guide">
-        <span>⚙️</span> OBS Setup Guide
+        <span>⚙️</span> Setup Guide
       </button>
       <button class="btn btn-primary" onclick="enterObsMode()" title="Switch to transparent overlay mode for direct OBS capture">
         <span>🖥️</span> Enter Overlay Mode
@@ -1348,7 +1359,7 @@
     <aside class="sidebar" id="controlSidebar">
       <div class="sidebar-header">
         <h2>🛠️ Corner Banner Configurator</h2>
-        <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">Live Stream Editor</span>
+        <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">Live Editor</span>
       </div>
 
       <!-- Section: Corner Positioning -->
@@ -1416,7 +1427,7 @@
               <div style="font-size: 0.7rem; color: var(--text-muted)">Puts icon closest to outer screen edge</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="reverseOnRight" checked onchange="updatePlacementSetting('reverseOnRight', this.checked)">
+              <input type="checkbox" id="reverseOnRight" checked="" onchange="updatePlacementSetting('reverseOnRight', this.checked)">
               <span class="slider"></span>
             </label>
           </div>
@@ -1426,7 +1437,7 @@
       <!-- Section: Corner Designs & Shapes -->
       <section class="control-group">
         <div class="control-group-title">
-          <span>2. Corner Design & Shapes</span>
+          <span>2. Corner Design &amp; Shapes</span>
           <span>📐</span>
         </div>
 
@@ -1435,7 +1446,7 @@
           <div class="shapes-grid">
             <div class="shape-card active" id="shape-onesided" onclick="setShapeGeometry('onesided')">
               <div class="shape-preview-box" style="border-radius: 0 12px 12px 0;"></div>
-              <span class="shape-name">One-Sided Rounded</span>
+              <span class="shape-name">One-Sided / Square</span>
             </div>
             <div class="shape-card" id="shape-singlecorner" onclick="setShapeGeometry('singlecorner')">
               <div class="shape-preview-box" style="border-radius: 2px 12px 2px 2px;"></div>
@@ -1444,10 +1455,6 @@
             <div class="shape-card" id="shape-cornernotch" onclick="setShapeGeometry('cornernotch')">
               <div class="shape-preview-box" style="border-radius: 12px 12px 12px 0;"></div>
               <span class="shape-name">Corner Notch Tab</span>
-            </div>
-            <div class="shape-card" id="shape-square" onclick="setShapeGeometry('square')">
-              <div class="shape-preview-box" style="border-radius: 0;"></div>
-              <span class="shape-name">Cyber Square</span>
             </div>
             <div class="shape-card" id="shape-chamfer" onclick="setShapeGeometry('chamfer')">
               <div class="shape-preview-box" style="clip-path: polygon(0 0, 75% 0, 100% 35%, 100% 100%, 0 100%);"></div>
@@ -1471,7 +1478,7 @@
         <div class="control-row" id="singleRadiusRow">
           <label for="curveRadius">Curvature Radius</label>
           <div class="range-container">
-            <input type="range" id="curveRadius" min="4" max="44" step="2" value="28" oninput="updateShapeSetting('curveRadius', this.value)">
+            <input type="range" id="curveRadius" min="0" max="44" step="2" value="28" oninput="updateShapeSetting('curveRadius', this.value)">
             <span class="range-val" id="curveRadiusVal">28px</span>
           </div>
         </div>
@@ -1507,7 +1514,7 @@
               <div style="font-size: 0.7rem; color: var(--text-muted)">Adds vertical anchor bar along outer corner seam</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="showAccentBar" checked onchange="updateShapeSetting('showAccentBar', this.checked)">
+              <input type="checkbox" id="showAccentBar" checked="" onchange="updateShapeSetting('showAccentBar', this.checked)">
               <span class="slider"></span>
             </label>
           </div>
@@ -1522,14 +1529,14 @@
       <!-- Section: Corner Animations & Timing -->
       <section class="control-group">
         <div class="control-group-title">
-          <span>3. Corner Animations & Timing</span>
+          <span>3. Corner Animations &amp; Timing</span>
           <span>⚡</span>
         </div>
 
         <div class="control-row">
           <label for="cornerAnimation">Corner Transition Animation</label>
           <select id="cornerAnimation" onchange="updateAnimSetting('transitionType', this.value)">
-            <option value="corner-drawer" selected>Corner Drawer Slide (Edge Push & Pull)</option>
+            <option value="corner-drawer" selected="">Corner Drawer Slide (Edge Push &amp; Pull)</option>
             <option value="corner-pop">Corner Vertex Scale Pop (From Corner Point)</option>
             <option value="corner-diagonal">Corner Diagonal 45° Eject (Mechanical Spring)</option>
             <option value="corner-hinge">Corner Hinge Swing (Gate Flip from Wall)</option>
@@ -1537,7 +1544,7 @@
             <option value="corner-shutter">Corner Curtain Shutter (Edge Width Unfold)</option>
             <option value="corner-glitch">Corner Cyber Glitch Snap (Edge Skew)</option>
             <option value="corner-elastic">Corner Elastic Squash (Bouncy Spring)</option>
-            <option value="corner-fade">Corner Dissolve & Glide (Soft Blur)</option>
+            <option value="corner-fade">Corner Dissolve &amp; Glide (Soft Blur)</option>
           </select>
         </div>
 
@@ -1556,7 +1563,7 @@
               <div style="font-size: 0.7rem; color: var(--text-muted)">Automatically cycles accounts on interval</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="autoRotate" checked onchange="updateAnimSetting('autoRotate', this.checked)">
+              <input type="checkbox" id="autoRotate" checked="" onchange="updateAnimSetting('autoRotate', this.checked)">
               <span class="slider"></span>
             </label>
           </div>
@@ -1566,7 +1573,7 @@
       <!-- Section: Themes & Palette -->
       <section class="control-group">
         <div class="control-group-title">
-          <span>4. Palette & Aesthetics</span>
+          <span>4. Palette &amp; Aesthetics</span>
           <span>🎨</span>
         </div>
 
@@ -1659,7 +1666,7 @@
             <option value="'Sniglet', sans-serif">Cute Bubble (Sniglet)</option>
             <option value="'Fredoka', sans-serif">Playful Rounded (Fredoka)</option>
             <option value="'Inter', sans-serif">Clean Modern (Inter)</option>
-            <option value="'Nunito', sans-serif">Soft & Warm (Nunito)</option>
+            <option value="'Nunito', sans-serif">Soft &amp; Warm (Nunito)</option>
             <option value="'Quicksand', sans-serif">Warm Geometric (Quicksand)</option>
             <option value="'Orbitron', sans-serif">Cyber Sci-Fi (Orbitron)</option>
             <option value="'Share Tech Mono', monospace">Digital (Tech Mono)</option>
@@ -1672,7 +1679,7 @@
           <label for="iconShape">Icon Frame Shape</label>
           <select id="iconShape" onchange="updateDesignSetting('iconShape', this.value)">
             <option value="square">Sharp Square (Modern Tech)</option>
-            <option value="rounded-square" selected>Squircle (Smooth Rounded)</option>
+            <option value="rounded-square" selected="">Squircle (Smooth Rounded)</option>
             <option value="circle">Perfect Circle</option>
             <option value="one-sided">Match One-Sided Curve</option>
             <option value="off">Off (Frameless)</option>
@@ -1692,6 +1699,30 @@
           <div class="range-container">
             <input type="range" id="glowIntensity" min="0" max="25" step="1" value="8" oninput="updateDesignSetting('glow', this.value)">
             <span class="range-val" id="glowIntensityVal">8px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowY">Shadow Vertical Offset (Y)</label>
+          <div class="range-container">
+            <input type="range" id="shadowY" min="0" max="30" step="1" value="8" oninput="updateDesignSetting('shadowY', this.value)">
+            <span class="range-val" id="shadowYVal">8px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowBlur">Shadow Blur Radius</label>
+          <div class="range-container">
+            <input type="range" id="shadowBlur" min="0" max="50" step="1" value="24" oninput="updateDesignSetting('shadowBlur', this.value)">
+            <span class="range-val" id="shadowBlurVal">24px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowOpacity">Shadow Opacity</label>
+          <div class="range-container">
+            <input type="range" id="shadowOpacity" min="0" max="1" step="0.05" value="0.35" oninput="updateDesignSetting('shadowOpacity', this.value)">
+            <span class="range-val" id="shadowOpacityVal">0.35</span>
           </div>
         </div>
 
@@ -1719,6 +1750,21 @@
           ➕ Add Another Account
         </button>
       </section>
+	  
+	   <!-- Quick OBS Guide inside sidebar -->
+      <div class="setup-guide-card">
+        <strong>💡 Stream Setup Tip:</strong><br><br>
+        <ul class="setup-steps">
+          <li>Adjust colors and re-order accounts.</li>
+          <li>Your settings are saved locally but I do recommend to just download the HTML.</li>
+          <li>Set screen backdrop to <strong>Chroma Key</strong> or <strong>Other Color</strong> before overlay capture.</li>
+			<br>
+		  <li>It should work for OBS Studio &amp; XSplit.</li>
+		  <li>But if it doesn't work, then let me know!</li>
+		  <li>I'll do more, if I got bored
+		</li></ul>
+		
+      </div>
     </aside>
 
     <!-- Workspace Preview area -->
@@ -1748,7 +1794,6 @@
           <div class="bg-selector-grid">
             <div class="bg-option bg-greenscreen active" title="Green Screen (Chroma Key)" onclick="changeScreenBg('greenscreen')"></div>
             <div class="bg-option bg-dark" title="Dark Scene" onclick="changeScreenBg('dark')"></div>
-            <div class="bg-option bg-transparent" title="Transparent Checker" onclick="changeScreenBg('transparent')"></div>
             <div class="bg-custom-wrapper" id="bgCustomWrapper" title="Custom Hex Backdrop Color" style="position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;">
               <input type="color" id="bgCustomColor" value="#2a2c35" oninput="changeScreenBg('custom', this.value)" style="position: absolute; width: 160%; height: 160%; cursor: pointer; border: none; padding: 0; background: none; outline: none;">
             </div>
@@ -1804,7 +1849,7 @@
           <span>⏮️</span> Previous
         </button>
         <button class="btn btn-primary" id="playPauseBtn" onclick="togglePlayPause()" style="min-width: 130px; justify-content: center;">
-          <span>⏸️</span> Pause Cycle
+          <span>⏸️</span> Play/Pause Cycle
         </button>
         <button class="btn btn-secondary" onclick="manualTransition('next')" title="Next Account">
           Next <span>⏭️</span>
@@ -1826,9 +1871,9 @@
     <div class="setup-modal-card">
       <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
         <h2 style="margin:0; font-size:1.15rem; color:var(--text-muted); display:flex; align-items:center; gap:8px;">
-          <span>📐</span> Corner Social Rotator Setup Guide
+          <span>📐</span> Simple OBS Setup
         </h2>
-        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer;">&times;</button>
+        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer;">×</button>
       </div>
       <div style="padding: 20px 22px; overflow-y:auto; max-height: 70vh;">
         <ol class="setup-steps">
@@ -1840,7 +1885,7 @@
           <li><strong>Customizing in OBS:</strong> Right-click your Browser Source in OBS and select <strong>"Interact"</strong> to freely adjust handles, colors, corner positions, or shapes live while streaming!</li>
         </ol>
         <div style="background-color: var(--bg-card); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.8rem; margin-top: 14px;">
-          <strong>💡 Corner Tip:</strong> For true seamless corner integration, enable <strong>"Flush to Screen Boundary"</strong> and select <strong>"One-Sided Rounded"</strong>. The banner will hug the stream frame and expand smoothly into the game view!
+          <strong>💡 Corner Tip:</strong> For true seamless corner integration, enable <strong>"Flush to Screen Boundary"</strong> and select <strong>"One-Sided/Square"</strong>. The banner will hug the stream frame and expand smoothly into the game view!
         </div>
       </div>
       <div style="padding: 14px 22px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
@@ -1849,8 +1894,8 @@
     </div>
   </div>
 
-  <!-- Embedded Initial State for Standalone OBS File -->
-   <script id="embeddedState" type="application/json">{}</script>
+  <!-- Embedded Initial State for Standalone OBS File (Contains 2 default accounts) -->
+  <script id="embeddedState" type="application/json">{"cornerPosition":"bottom-left","flushToEdge":false,"offsetX":28,"offsetY":28,"reverseOnRight":true,"shapeGeometry":"onesided","curveRadius":28,"showAccentBar":true,"accentBarColor":"#aaffe3","customRadii":{"TL":0,"TR":28,"BR":28,"BL":0},"transitionType":"corner-drawer","stayDuration":6,"autoRotate":true,"presetName":"purple","font":"'Sniglet', sans-serif","iconShape":"rounded-square","scale":1.1,"glow":8,"shadowY":8,"shadowBlur":24,"shadowOpacity":0.35,"borderWidth":1,"customTheme":{"cardBg":"#606497","iconBg":"#7b84bf","iconColor":"#ffffff","labelColor":"#a8aee0","handleColor":"#ffffff","borderColor":"#7b84bf","accentBar":"#aaffe3"},"platforms":[{"id":"1","type":"twitter","label":"find me at","handle":"myuudon"},{"id":"2","type":"twitch","label":"live stream on","handle":"myuu_live"}]}</script>
 
   <script>
     // Platform SVGs (High Quality, Scalable)
@@ -1932,7 +1977,7 @@
       }
     };
 
-    // State Configuration
+    // State Configuration (Includes 2 default accounts)
     let state = {
       // Corner & Geometry Placement
       cornerPosition: 'bottom-left', // 'top-left', 'top-right', 'bottom-left', 'bottom-right'
@@ -1959,6 +2004,9 @@
       iconShape: 'rounded-square',
       scale: 1.1,
       glow: 8,
+      shadowY: 8,
+      shadowBlur: 24,
+      shadowOpacity: 0.35,
       borderWidth: 1,
 
       // Custom Color Overrides
@@ -1972,12 +2020,10 @@
         accentBar: '#aaffe3'
       },
 
-      // Accounts list
+      // Accounts list - exactly 2 default accounts on first load as requested
       platforms: [
         { id: '1', type: 'twitter', label: 'find me at', handle: 'myuudon' },
-        { id: '2', type: 'twitch', label: 'live stream on', handle: 'myuu_live' },
-        { id: '3', type: 'youtube', label: 'watch clips at', handle: 'myuuVODs' },
-        { id: '4', type: 'discord', label: 'join community', handle: 'discord.gg/myuu' }
+        { id: '2', type: 'twitch', label: 'live stream on', handle: 'myuu_live' }
       ]
     };
 
@@ -1986,45 +2032,55 @@
     let isPlaying = true;
     let guidesVisible = true;
 
-    const STORAGE_KEY = 'corner_social_rotator_obs_v1';
+    const STORAGE_KEY = 'corner_social_rotator_obs_v2';
 
-    // // Storage persistence
-    // function saveSetup() {
-    //   try {
-    //     const payload = JSON.stringify(state);
-    //     try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
-    //     const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
-    //     document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
-    //   } catch (err) {
-    //     console.warn('Could not save config:', err);
-    //   }
-    // }
+    // Storage persistence
+    function saveSetup() {
+      try {
+        const payload = JSON.stringify(state);
+        try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+        try {
+          const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+          document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
+        } catch (e) {}
+      } catch (err) {
+        console.warn('Could not save config:', err);
+      }
+    }
 
-    // function loadSetup() {
-    //   try {
-    //     let savedRaw = null;
-    //     try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    //     if (!savedRaw && document.cookie) {
-    //       const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
-    //       if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
-    //     }
-    //     // If no saved local storage/cookie, check baked-in embedded state
-    //     if (!savedRaw) {
-    //       const embeddedEl = document.getElementById('embeddedState');
-    //       if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
-    //         savedRaw = embeddedEl.textContent.trim();
-    //       }
-    //     }
-    //     if (savedRaw) {
-    //       const parsed = JSON.parse(savedRaw);
-    //       if (parsed && typeof parsed === 'object') {
-    //         state = Object.assign(state, parsed);
-    //       }
-    //     }
-    //   } catch (err) {
-    //     console.warn('Could not load config:', err);
-    //   }
-    // }
+    function loadSetup() {
+      try {
+        let savedRaw = null;
+        try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (!savedRaw) {
+          try {
+            if (document.cookie) {
+              const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+              if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
+            }
+          } catch (e) {}
+        }
+        // If no saved local storage/cookie, check baked-in embedded state
+        if (!savedRaw) {
+          const embeddedEl = document.getElementById('embeddedState');
+          if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
+            savedRaw = embeddedEl.textContent.trim();
+          }
+        }
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(state, parsed);
+            if (state.shapeGeometry === 'square') {
+              state.shapeGeometry = 'onesided';
+              state.curveRadius = 0;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load config:', err);
+      }
+    }
 
     // Sync UI with state
     function syncUIFromState() {
@@ -2123,6 +2179,14 @@
       document.getElementById('cardScaleVal').textContent = state.scale + 'x';
       document.getElementById('glowIntensity').value = state.glow;
       document.getElementById('glowIntensityVal').textContent = state.glow + 'px';
+      
+      document.getElementById('shadowY').value = state.shadowY !== undefined ? state.shadowY : 8;
+      document.getElementById('shadowYVal').textContent = (state.shadowY !== undefined ? state.shadowY : 8) + 'px';
+      document.getElementById('shadowBlur').value = state.shadowBlur !== undefined ? state.shadowBlur : 24;
+      document.getElementById('shadowBlurVal').textContent = (state.shadowBlur !== undefined ? state.shadowBlur : 24) + 'px';
+      document.getElementById('shadowOpacity').value = state.shadowOpacity !== undefined ? state.shadowOpacity : 0.35;
+      document.getElementById('shadowOpacityVal').textContent = state.shadowOpacity !== undefined ? state.shadowOpacity : 0.35;
+
       document.getElementById('borderWidth').value = state.borderWidth;
       document.getElementById('borderWidthVal').textContent = state.borderWidth + 'px';
 
@@ -2256,6 +2320,15 @@
       } else if (key === 'glow') {
         state.glow = parseInt(val);
         document.getElementById('glowIntensityVal').textContent = val + 'px';
+      } else if (key === 'shadowY') {
+        state.shadowY = parseInt(val);
+        document.getElementById('shadowYVal').textContent = val + 'px';
+      } else if (key === 'shadowBlur') {
+        state.shadowBlur = parseInt(val);
+        document.getElementById('shadowBlurVal').textContent = val + 'px';
+      } else if (key === 'shadowOpacity') {
+        state.shadowOpacity = parseFloat(val);
+        document.getElementById('shadowOpacityVal').textContent = val;
       } else if (key === 'borderWidth') {
         state.borderWidth = parseInt(val);
         document.getElementById('borderWidthVal').textContent = val + 'px';
@@ -2343,6 +2416,9 @@
       // Aesthetic modifiers
       card.style.setProperty('--card-scale', state.scale);
       card.style.setProperty('--card-glow', state.glow + 'px');
+      card.style.setProperty('--card-shadow-y', (state.shadowY !== undefined ? state.shadowY : 8) + 'px');
+      card.style.setProperty('--card-shadow-blur', (state.shadowBlur !== undefined ? state.shadowBlur : 24) + 'px');
+      card.style.setProperty('--card-shadow-opacity', state.shadowOpacity !== undefined ? state.shadowOpacity : 0.35);
       card.style.setProperty('--card-border-width', state.borderWidth + 'px');
       card.style.fontFamily = state.font;
 
@@ -2526,6 +2602,7 @@
       }
     }
 
+    // Toggle cycle
     function togglePlayPause() {
       isPlaying = !isPlaying;
       const btn = document.getElementById('playPauseBtn');
@@ -2626,7 +2703,7 @@
 
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'corner_social_rotator_obs.html';
+      a.download = 'socials_overlay_corner.html';
       document.body.appendChild(a);
       a.click();
 
@@ -2642,5 +2719,6 @@
       syncUIFromState();
     });
   </script>
+
 </body>
 </html>
