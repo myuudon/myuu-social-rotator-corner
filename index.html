@@ -1988,43 +1988,43 @@
 
     const STORAGE_KEY = 'corner_social_rotator_obs_v1';
 
-    // Storage persistence
-    function saveSetup() {
-      try {
-        const payload = JSON.stringify(state);
-        try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
-        const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
-        document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
-      } catch (err) {
-        console.warn('Could not save config:', err);
-      }
-    }
+    // // Storage persistence
+    // function saveSetup() {
+    //   try {
+    //     const payload = JSON.stringify(state);
+    //     try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+    //     const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+    //     document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
+    //   } catch (err) {
+    //     console.warn('Could not save config:', err);
+    //   }
+    // }
 
-    function loadSetup() {
-      try {
-        let savedRaw = null;
-        try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-        if (!savedRaw && document.cookie) {
-          const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
-          if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
-        }
-        // If no saved local storage/cookie, check baked-in embedded state
-        if (!savedRaw) {
-          const embeddedEl = document.getElementById('embeddedState');
-          if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
-            savedRaw = embeddedEl.textContent.trim();
-          }
-        }
-        if (savedRaw) {
-          const parsed = JSON.parse(savedRaw);
-          if (parsed && typeof parsed === 'object') {
-            state = Object.assign(state, parsed);
-          }
-        }
-      } catch (err) {
-        console.warn('Could not load config:', err);
-      }
-    }
+    // function loadSetup() {
+    //   try {
+    //     let savedRaw = null;
+    //     try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    //     if (!savedRaw && document.cookie) {
+    //       const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+    //       if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
+    //     }
+    //     // If no saved local storage/cookie, check baked-in embedded state
+    //     if (!savedRaw) {
+    //       const embeddedEl = document.getElementById('embeddedState');
+    //       if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
+    //         savedRaw = embeddedEl.textContent.trim();
+    //       }
+    //     }
+    //     if (savedRaw) {
+    //       const parsed = JSON.parse(savedRaw);
+    //       if (parsed && typeof parsed === 'object') {
+    //         state = Object.assign(state, parsed);
+    //       }
+    //     }
+    //   } catch (err) {
+    //     console.warn('Could not load config:', err);
+    //   }
+    // }
 
     // Sync UI with state
     function syncUIFromState() {
