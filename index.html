@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corner Social Rotator - from myuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&family=Inter:wght@300..800&family=Noto+Sans+JP:wght@400;700&family=Nunito:wght@300..900&family=Orbitron:wght@400..900&family=Quicksand:wght@300..700&family=Share+Tech+Mono&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palette tokens */
+      --bg-dark: #0e1118;
+      --bg-light: #fff4f3;
+      --bg-sidebar-dark: #171c26;
+      --bg-sidebar-light: #fefbf7;
+      --bg-card: #ffcdc94d;
+      --bg-card-hover: #ffcdc975;
+      --border: #bc8984;
+      --border-light: #e8c4c1;
+      --text: #704a44;
+      --text-muted: #b32813;
+      --brand: #ffa5a5;
+      --brand-hover: #ffbebe;
+      --accent: #aaffe3;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font: 'Google Sans Code', monospace, sans-serif;
+      --font-header: 'Chewy', system-ui, cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #fff4f3;
+      color: var(--text);
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      font-size: 0.95rem;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Core Header */
+    .app-header {
+      background-color: var(--bg-sidebar-light);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(112, 74, 68, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-header);
+    }
+
+    .brand-title-icon {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 2px 4px rgba(255, 165, 165, 0.5));
+    }
+
+    .brand-title-text h1 {
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+      color: #704a44;
+      line-height: 1.1;
+    }
+
+    .brand-title-text sup {
+      font-size: 0.45em;
+      color: #ff5689;
+      margin-left: 2px;
+    }
+
+    .brand-title-text span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      letter-spacing: 0.02em;
+      font-family: var(--font);
+      font-weight: 500;
+    }
+
+    .brand-title span.badge {
+      font-size: 0.75rem;
+      font-family: var(--font);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff7b91, #ffa5a5);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: #522722;
+      border-color: #f79494;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 165, 165, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background-color: #f8717120;
+      color: #dc2626;
+      border-color: #f8717140;
+    }
+
+    .btn-danger:hover {
+      background-color: #f8717135;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+    }
+
+    /* App Body layout */
+    .app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar controls */
+    .sidebar {
+      width: 440px;
+      max-width: 440px;
+      background-color: var(--bg-sidebar-light);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff9f8;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .sidebar-header h2 {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-group {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-row {
+      margin-bottom: 14px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255, 165, 165, 0.25);
+    }
+
+    .range-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #eb6383;
+      background: #e8c4c1;
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-val {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    /* Grid toggles & buttons */
+    .corner-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .corner-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .corner-btn:hover {
+      border-color: var(--text-muted);
+      background-color: var(--bg-card-hover);
+    }
+
+    .corner-btn.active {
+      background-color: var(--brand);
+      color: #522722;
+      border-color: #f79494;
+      box-shadow: 0 0 0 2px rgba(255, 165, 165, 0.4);
+    }
+
+    .corner-icon-box {
+      width: 20px;
+      height: 20px;
+      border: 2px dashed currentColor;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .corner-icon-box .dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: currentColor;
+      border-radius: 50%;
+    }
+
+    .corner-icon-box.tl .dot { top: 1px; left: 1px; }
+    .corner-icon-box.tr .dot { top: 1px; right: 1px; }
+    .corner-icon-box.bl .dot { bottom: 1px; left: 1px; }
+    .corner-icon-box.br .dot { bottom: 1px; right: 1px; }
+
+    /* Shape selector tabs */
+    .shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .shape-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .shape-card:hover {
+      border-color: var(--text-muted);
+      background-color: var(--bg-card-hover);
+    }
+
+    .shape-card.active {
+      border-color: #eb6383;
+      background-color: #ffbebe40;
+      box-shadow: 0 0 0 2px #eb6383;
+    }
+
+    .shape-preview-box {
+      width: 42px;
+      height: 22px;
+      background: #704a44;
+      border: 1px solid #bc8984;
+    }
+
+    .shape-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Preset Themes Grid */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .theme-card:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    .theme-card.active {
+      border-color: #eb6383;
+      background-color: rgba(255, 165, 165, 0.15);
+      box-shadow: 0 0 0 1px #eb6383;
+    }
+
+    .theme-preview-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: 0 0 4px rgba(0,0,0,0.25);
+    }
+
+    .theme-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Accounts list */
+    .accounts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .account-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .account-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .account-drag-info {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .account-row-inputs {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #e8c4c1;
+      border: 1px solid var(--border);
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand);
+      border-color: #eb6383;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: #522722;
+    }
+
+    /* Main Workspace */
+    .main-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #12141a;
+      position: relative;
+    }
+
+    .workspace-toolbar {
+      background-color: var(--bg-sidebar-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .toolbar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-corner-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .corner-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .corner-chip:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .corner-chip.active {
+      background: var(--brand);
+      color: #522722;
+      border-color: #eb6383;
+    }
+
+    .bg-selector-grid {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .bg-option {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .bg-option:hover, .bg-custom-wrapper:hover { transform: scale(1.1); }
+    .bg-option.active, .bg-custom-wrapper.active { border-color: #eb6383; box-shadow: 0 0 6px rgba(235, 99, 131, 0.7); }
+
+    .bg-dark { background-color: #0c0d0f; }
+    .bg-greenscreen { background-color: #00b140; }
+    .bg-transparent {
+      background: linear-gradient(45deg, #2a2c35 25%, transparent 25%), linear-gradient(-45deg, #2a2c35 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2a2c35 75%), linear-gradient(-45deg, transparent 75%, #2a2c35 75%) !important;
+      background-size: 8px 8px !important;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0px !important;
+    }
+
+    .screen-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+      background-color: #171b24;
+    }
+
+    .virtual-screen {
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-width: 980px;
+      background-color: #00b140; /* default green screen */
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .virtual-screen.bg-dark { background-color: #0c0d0f !important; }
+    .virtual-screen.bg-greenscreen { background-color: #00b140 !important; }
+    .virtual-screen.bg-transparent {
+      background: linear-gradient(45deg, #1c1c1c 25%, transparent 25%), linear-gradient(-45deg, #1c1c1c 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1c1c1c 75%), linear-gradient(-45deg, transparent 75%, #1c1c1c 75%) !important;
+      background-size: 14px 14px !important;
+    }
+
+    /* Stream safe zone guides */
+    .stream-guides {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      margin: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .stream-guides.hidden { display: none; }
+
+    .stream-guides-tag {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.35);
+      padding: 4px 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* THE CORNER OVERLAY VIEWPORT */
+    .overlay-viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    /* CORNER PLACEMENT SYSTEM */
+    .corner-anchor {
+      position: absolute;
+      display: inline-flex;
+      z-index: 20;
+      transition: top 0.3s ease, bottom 0.3s ease, left 0.3s ease, right 0.3s ease;
+    }
+
+    /* Anchor Corner Positions */
+    .corner-anchor.pos-bottom-left {
+      bottom: var(--corner-offset-y, 24px);
+      left: var(--corner-offset-x, 24px);
+      transform-origin: bottom left;
+    }
+
+    .corner-anchor.pos-bottom-right {
+      bottom: var(--corner-offset-y, 24px);
+      right: var(--corner-offset-x, 24px);
+      transform-origin: bottom right;
+    }
+
+    .corner-anchor.pos-top-left {
+      top: var(--corner-offset-y, 24px);
+      left: var(--corner-offset-x, 24px);
+      transform-origin: top left;
+    }
+
+    .corner-anchor.pos-top-right {
+      top: var(--corner-offset-y, 24px);
+      right: var(--corner-offset-x, 24px);
+      transform-origin: top right;
+    }
+
+    /* Flush to corner mode overrides offset to 0 */
+    .corner-anchor.flush-to-edge.pos-bottom-left { bottom: 0 !important; left: 0 !important; }
+    .corner-anchor.flush-to-edge.pos-bottom-right { bottom: 0 !important; right: 0 !important; }
+    .corner-anchor.flush-to-edge.pos-top-left { top: 0 !important; left: 0 !important; }
+    .corner-anchor.flush-to-edge.pos-top-right { top: 0 !important; right: 0 !important; }
+
+    /* THE CORNER SOCIAL CARD / BANNER */
+    .corner-social-card {
+      display: flex;
+      align-items: center;
+      padding: 8px 20px 8px 8px;
+      gap: 10px;
+      background-color: var(--card-bg, #606497);
+      border: var(--card-border-width, 1px) solid var(--card-border-color, #6e73aa);
+      box-shadow: 0 0 var(--card-glow, 8px) var(--card-border-color, #6e73aa), 0 8px 24px rgba(0,0,0,0.35);
+      transform: scale(var(--card-scale, 1.1));
+      transform-origin: inherit;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: border-radius 0.3s ease, padding 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+
+    /* Reverse layout for right-hand corners option */
+    .corner-anchor.pos-bottom-right .corner-social-card.reverse-on-right,
+    .corner-anchor.pos-top-right .corner-social-card.reverse-on-right {
+      flex-direction: row-reverse;
+      padding: 8px 8px 8px 20px;
+    }
+
+    /* Decorative Corner Indicator Accent Bar */
+    .corner-accent-bar {
+      position: absolute;
+      background-color: var(--card-accent-bar, var(--brand));
+      opacity: 0.95;
+      display: none;
+    }
+
+    .corner-social-card.has-accent-bar .corner-accent-bar {
+      display: block;
+    }
+
+    /* Accent bar orientation depending on corner */
+    .pos-bottom-left .corner-accent-bar {
+      left: 0; top: 0; bottom: 0; width: 4px;
+    }
+    .pos-bottom-right .corner-accent-bar {
+      right: 0; top: 0; bottom: 0; width: 4px;
+    }
+    .pos-top-left .corner-accent-bar {
+      left: 0; top: 0; bottom: 0; width: 4px;
+    }
+    .pos-top-right .corner-accent-bar {
+      right: 0; top: 0; bottom: 0; width: 4px;
+    }
+
+    /* Icon Box */
+    .social-icon-box {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--card-icon-bg, #7b84bf);
+      color: var(--card-icon-color, #ffffff);
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon-box svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Typography Text Block */
+    .social-text-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .corner-anchor.pos-bottom-right .corner-social-card.reverse-on-right .social-text-block,
+    .corner-anchor.pos-top-right .corner-social-card.reverse-on-right .social-text-block {
+      text-align: right;
+    }
+
+    .social-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--card-label-color, #7b84bf);
+      opacity: 0.9;
+      line-height: 1.15;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+    }
+
+    .social-handle {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--card-handle-color, #ffffff);
+      line-height: 1.15;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    /* ========================================================
+       SHAPE GEOMETRIES (ONE-SIDED ROUNDED, SQUARES, CHAMFERS)
+       ======================================================== */
+    /* 1. One-Sided Rounded (Inner Curved, Outer Corner Flush) */
+    /* In Bottom-Left / Top-Left: Flat left edge, rounded right pill */
+    .shape-onesided.pos-bottom-left .corner-social-card,
+    .shape-onesided.pos-top-left .corner-social-card {
+      border-radius: 0 var(--radius-val, 28px) var(--radius-val, 28px) 0;
+    }
+    /* In Bottom-Right / Top-Right: Rounded left, flat right edge */
+    .shape-onesided.pos-bottom-right .corner-social-card,
+    .shape-onesided.pos-top-right .corner-social-card {
+      border-radius: var(--radius-val, 28px) 0 0 var(--radius-val, 28px);
+    }
+
+    /* 2. Single Rounded Corner (One Corner Highly Curved, Others Square) */
+    .shape-singlecorner.pos-bottom-left .corner-social-card {
+      border-radius: 4px var(--radius-val, 28px) 4px 4px;
+    }
+    .shape-singlecorner.pos-bottom-right .corner-social-card {
+      border-radius: var(--radius-val, 28px) 4px 4px 4px;
+    }
+    .shape-singlecorner.pos-top-left .corner-social-card {
+      border-radius: 4px 4px var(--radius-val, 28px) 4px;
+    }
+    .shape-singlecorner.pos-top-right .corner-social-card {
+      border-radius: 4px 4px 4px var(--radius-val, 28px);
+    }
+
+    /* 3. Three-Rounded One-Sharp (Corner Notch / Speech Tag) */
+    .shape-cornernotch.pos-bottom-left .corner-social-card {
+      border-radius: var(--radius-val, 24px) var(--radius-val, 24px) var(--radius-val, 24px) 0px;
+    }
+    .shape-cornernotch.pos-bottom-right .corner-social-card {
+      border-radius: var(--radius-val, 24px) var(--radius-val, 24px) 0px var(--radius-val, 24px);
+    }
+    .shape-cornernotch.pos-top-left .corner-social-card {
+      border-radius: 0px var(--radius-val, 24px) var(--radius-val, 24px) var(--radius-val, 24px);
+    }
+    .shape-cornernotch.pos-top-right .corner-social-card {
+      border-radius: var(--radius-val, 24px) 0px var(--radius-val, 24px) var(--radius-val, 24px);
+    }
+
+    /* 4. Sharp Cyber Square (0px border radius, crisp geometric look) */
+    .shape-square .corner-social-card {
+      border-radius: 0px !important;
+    }
+
+    /* 5. Cyber Chamfer (Angled Sliced Corners) */
+    .shape-chamfer.pos-bottom-left .corner-social-card {
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+    .shape-chamfer.pos-bottom-right .corner-social-card {
+      border-radius: 0;
+      clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
+    }
+    .shape-chamfer.pos-top-left .corner-social-card {
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    }
+    .shape-chamfer.pos-top-right .corner-social-card {
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    /* 6. Opposite Leaf / Diagonal Rounded */
+    .shape-diagonalleaf.pos-bottom-left .corner-social-card,
+    .shape-diagonalleaf.pos-top-right .corner-social-card {
+      border-radius: var(--radius-val, 24px) 4px var(--radius-val, 24px) 4px;
+    }
+    .shape-diagonalleaf.pos-bottom-right .corner-social-card,
+    .shape-diagonalleaf.pos-top-left .corner-social-card {
+      border-radius: 4px var(--radius-val, 24px) 4px var(--radius-val, 24px);
+    }
+
+    /* 7. Soft Squircle / Standard Rounded */
+    .shape-squircle .corner-social-card {
+      border-radius: var(--radius-val, 14px);
+    }
+
+    /* 8. Full Pill */
+    .shape-pill .corner-social-card {
+      border-radius: 9999px;
+    }
+
+    /* 9. Custom 4-Corner Radii */
+    .shape-custom .corner-social-card {
+      border-radius: var(--r-tl, 0px) var(--r-tr, 24px) var(--r-br, 24px) var(--r-bl, 0px);
+    }
+
+    /* ========================================================
+       CORNER-BASED ANIMATIONS
+       ======================================================== */
+    /* Common Transition Timing */
+    .corner-social-card {
+      transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.38s ease, filter 0.35s ease;
+    }
+
+    /* 1. Corner Drawer Slide: slides out of the screen corner border */
+    /* Bottom-Left: exits to the left */
+    .anim-corner-drawer.pos-bottom-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateX(-120%);
+      opacity: 0;
+    }
+    .anim-corner-drawer.pos-bottom-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateX(-60px);
+      opacity: 0;
+    }
+    /* Bottom-Right: exits to the right */
+    .anim-corner-drawer.pos-bottom-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateX(120%);
+      opacity: 0;
+    }
+    .anim-corner-drawer.pos-bottom-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateX(60px);
+      opacity: 0;
+    }
+    /* Top-Left: exits left */
+    .anim-corner-drawer.pos-top-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateX(-120%);
+      opacity: 0;
+    }
+    .anim-corner-drawer.pos-top-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateX(-60px);
+      opacity: 0;
+    }
+    /* Top-Right: exits right */
+    .anim-corner-drawer.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateX(120%);
+      opacity: 0;
+    }
+    .anim-corner-drawer.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateX(60px);
+      opacity: 0;
+    }
+
+    /* 2. Corner Vertex Scale / Pop: scales out of the exact corner point */
+    .anim-corner-pop .corner-social-card.anim-exit {
+      transform: scale(0);
+      opacity: 0;
+    }
+    .anim-corner-pop .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.15));
+      opacity: 1;
+    }
+
+    /* 3. Corner Diagonal Eject: shoots out along the 45-degree corner vector */
+    .anim-corner-diagonal.pos-bottom-left .corner-social-card.anim-exit {
+      transform: scale(calc(var(--card-scale, 1.1) * 0.7)) translate(-100px, 80px);
+      opacity: 0;
+    }
+    .anim-corner-diagonal.pos-bottom-left .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.1)) translate(20px, -15px);
+      opacity: 1;
+    }
+    .anim-corner-diagonal.pos-bottom-right .corner-social-card.anim-exit {
+      transform: scale(calc(var(--card-scale, 1.1) * 0.7)) translate(100px, 80px);
+      opacity: 0;
+    }
+    .anim-corner-diagonal.pos-bottom-right .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.1)) translate(-20px, -15px);
+      opacity: 1;
+    }
+    .anim-corner-diagonal.pos-top-left .corner-social-card.anim-exit {
+      transform: scale(calc(var(--card-scale, 1.1) * 0.7)) translate(-100px, -80px);
+      opacity: 0;
+    }
+    .anim-corner-diagonal.pos-top-left .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.1)) translate(20px, 15px);
+      opacity: 1;
+    }
+    .anim-corner-diagonal.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(calc(var(--card-scale, 1.1) * 0.7)) translate(100px, -80px);
+      opacity: 0;
+    }
+    .anim-corner-diagonal.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.1)) translate(-20px, 15px);
+      opacity: 1;
+    }
+
+    /* 4. Corner Hinge Swing: swings out from vertical corner pivot */
+    .anim-corner-hinge.pos-bottom-left .corner-social-card.anim-exit,
+    .anim-corner-hinge.pos-top-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) rotateY(85deg);
+      opacity: 0;
+    }
+    .anim-corner-hinge.pos-bottom-left .corner-social-card.anim-enter,
+    .anim-corner-hinge.pos-top-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) rotateY(-40deg);
+      opacity: 0.8;
+    }
+    .anim-corner-hinge.pos-bottom-right .corner-social-card.anim-exit,
+    .anim-corner-hinge.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) rotateY(-85deg);
+      opacity: 0;
+    }
+    .anim-corner-hinge.pos-bottom-right .corner-social-card.anim-enter,
+    .anim-corner-hinge.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) rotateY(40deg);
+      opacity: 0.8;
+    }
+
+    /* 5. Corner Floor/Ceiling Elevator Slide (Vertical) */
+    .anim-corner-vertical.pos-bottom-left .corner-social-card.anim-exit,
+    .anim-corner-vertical.pos-bottom-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateY(60px);
+      opacity: 0;
+    }
+    .anim-corner-vertical.pos-bottom-left .corner-social-card.anim-enter,
+    .anim-corner-vertical.pos-bottom-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateY(25px);
+      opacity: 0.8;
+    }
+    .anim-corner-vertical.pos-top-left .corner-social-card.anim-exit,
+    .anim-corner-vertical.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) translateY(-60px);
+      opacity: 0;
+    }
+    .anim-corner-vertical.pos-top-left .corner-social-card.anim-enter,
+    .anim-corner-vertical.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) translateY(-25px);
+      opacity: 0.8;
+    }
+
+    /* 6. Corner Curtain Shutter / Width Unfold */
+    .anim-corner-shutter.pos-bottom-left .corner-social-card.anim-exit,
+    .anim-corner-shutter.pos-top-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) scaleX(0);
+      transform-origin: left center;
+      opacity: 0;
+    }
+    .anim-corner-shutter.pos-bottom-left .corner-social-card.anim-enter,
+    .anim-corner-shutter.pos-top-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) scaleX(0.2);
+      transform-origin: left center;
+      opacity: 0.5;
+    }
+    .anim-corner-shutter.pos-bottom-right .corner-social-card.anim-exit,
+    .anim-corner-shutter.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) scaleX(0);
+      transform-origin: right center;
+      opacity: 0;
+    }
+    .anim-corner-shutter.pos-bottom-right .corner-social-card.anim-enter,
+    .anim-corner-shutter.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) scaleX(0.2);
+      transform-origin: right center;
+      opacity: 0.5;
+    }
+
+    /* 7. Corner Cyber Glitch Snap */
+    .anim-corner-glitch.pos-bottom-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) skewX(-24deg) translateX(-40px);
+      filter: blur(4px);
+      opacity: 0;
+    }
+    .anim-corner-glitch.pos-bottom-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) skewX(15deg) translateX(20px);
+      opacity: 0.9;
+    }
+    .anim-corner-glitch.pos-bottom-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) skewX(24deg) translateX(40px);
+      filter: blur(4px);
+      opacity: 0;
+    }
+    .anim-corner-glitch.pos-bottom-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) skewX(-15deg) translateX(-20px);
+      opacity: 0.9;
+    }
+    .anim-corner-glitch.pos-top-left .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) skewX(-24deg) translateX(-40px);
+      filter: blur(4px);
+      opacity: 0;
+    }
+    .anim-corner-glitch.pos-top-left .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) skewX(15deg) translateX(20px);
+      opacity: 0.9;
+    }
+    .anim-corner-glitch.pos-top-right .corner-social-card.anim-exit {
+      transform: scale(var(--card-scale, 1.1)) skewX(24deg) translateX(40px);
+      filter: blur(4px);
+      opacity: 0;
+    }
+    .anim-corner-glitch.pos-top-right .corner-social-card.anim-enter {
+      transform: scale(var(--card-scale, 1.1)) skewX(-15deg) translateX(-20px);
+      opacity: 0.9;
+    }
+
+    /* 8. Corner Smooth Dissolve & Float */
+    .anim-corner-fade .corner-social-card.anim-exit {
+      opacity: 0;
+      transform: scale(calc(var(--card-scale, 1.1) * 0.96));
+      filter: blur(3px);
+    }
+    .anim-corner-fade .corner-social-card.anim-enter {
+      opacity: 1;
+      transform: scale(var(--card-scale, 1.1));
+    }
+
+    /* 9. Corner Elastic Bounce */
+    .anim-corner-elastic .corner-social-card.anim-exit {
+      transform: scale(calc(var(--card-scale, 1.1) * 0.3)) scaleY(1.4);
+      opacity: 0;
+    }
+    .anim-corner-elastic .corner-social-card.anim-enter {
+      transform: scale(calc(var(--card-scale, 1.1) * 1.25)) scaleY(0.85);
+      opacity: 1;
+    }
+
+    /* Workspace Controls Toolbar */
+    .workspace-controls {
+      background-color: var(--bg-sidebar-light);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* OBS Mode Active Styles */
+    body.obs-mode {
+      background: transparent !important;
+    }
+
+    body.obs-mode .app-header,
+    body.obs-mode .sidebar,
+    body.obs-mode .workspace-toolbar,
+    body.obs-mode .workspace-controls {
+      display: none !important;
+    }
+
+    body.obs-mode .screen-container {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      z-index: 9999;
+      display: block !important;
+    }
+
+    body.obs-mode .virtual-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none !important;
+      border-radius: 0 !important;
+      background-color: transparent;
+      box-shadow: none !important;
+      max-width: none !important;
+      aspect-ratio: auto !important;
+    }
+
+    body.obs-mode .virtual-screen.bg-transparent {
+      background: transparent !important;
+    }
+
+    body.obs-mode .stream-guides {
+      display: none !important;
+    }
+
+    /* Floating Exit OBS Button */
+    .exit-obs-mode-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 100000;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+
+    body.obs-mode:hover .exit-obs-mode-btn,
+    .exit-obs-mode-btn:focus-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Floating toast indicator */
+    .obs-indicator-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #fff9f8;
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 100000;
+      pointer-events: none;
+      animation: fadeInOutToast 5s forwards;
+    }
+
+    @keyframes fadeInOutToast {
+      0% { opacity: 0; transform: translate(-50%, -15px); }
+      10% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -15px); pointer-events: none; }
+    }
+
+    /* Setup modal */
+    .setup-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(14, 17, 24, 0.85);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .setup-modal-card {
+      background-color: var(--bg-sidebar-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .setup-steps {
+      list-style-type: none;
+    }
+
+    .setup-steps li {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: var(--text);
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .setup-steps li::before {
+      content: "✦";
+      color: #eb6383;
+      font-weight: bold;
+      font-size: 1rem;
+      position: absolute;
+      left: 4px;
+      top: -1px;
+    }
+
+    .setup-steps strong {
+      color: var(--text-muted);
+    }
+
+    .setup-steps code {
+      background-color: #ffcdc960;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 0.8em;
+      border: 1px solid var(--border);
+    }
+
+    /* Sub-options for custom corner radii */
+    .custom-radii-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background-color: var(--bg-card);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .custom-radii-item label {
+      font-size: 0.72rem;
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header" id="mainHeader">
+    <div class="brand-title">
+      <span class="brand-title-icon">📐</span>
+      <div class="brand-title-text">
+        <h1>This is a ~Social Media Rotator~ Corner Edition<sup>from myuu</sup></h1>
+        <span>A simple social media rotator for corners!</span>
+      </div>
+      <span class="badge">Ver 1</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download as ready-to-use HTML file">
+        <span>📥</span> Download .HTML
+      </button>
+      <button class="btn btn-secondary" onclick="toggleSetupModal()" title="View OBS Studio Setup Guide">
+        <span>⚙️</span> OBS Setup Guide
+      </button>
+      <button class="btn btn-primary" onclick="enterObsMode()" title="Switch to transparent overlay mode for direct OBS capture">
+        <span>🖥️</span> Enter Overlay Mode
+      </button>
+    </div>
+  </header>
+
+  <!-- App Body layout -->
+  <div class="app-body">
+    <!-- Configurator Sidebar -->
+    <aside class="sidebar" id="controlSidebar">
+      <div class="sidebar-header">
+        <h2>🛠️ Corner Banner Configurator</h2>
+        <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">Live Stream Editor</span>
+      </div>
+
+      <!-- Section: Corner Positioning -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>1. Corner Anchor Placement</span>
+          <span>📍</span>
+        </div>
+        
+        <div class="control-row">
+          <label>Screen Anchor Corner</label>
+          <div class="corner-picker-grid">
+            <button class="corner-btn" id="corner-top-left" onclick="setCornerPosition('top-left')">
+              <div class="corner-icon-box tl"><div class="dot"></div></div>
+              <span>Top Left</span>
+            </button>
+            <button class="corner-btn" id="corner-top-right" onclick="setCornerPosition('top-right')">
+              <div class="corner-icon-box tr"><div class="dot"></div></div>
+              <span>Top Right</span>
+            </button>
+            <button class="corner-btn active" id="corner-bottom-left" onclick="setCornerPosition('bottom-left')">
+              <div class="corner-icon-box bl"><div class="dot"></div></div>
+              <span>Bottom Left</span>
+            </button>
+            <button class="corner-btn" id="corner-bottom-right" onclick="setCornerPosition('bottom-right')">
+              <div class="corner-icon-box br"><div class="dot"></div></div>
+              <span>Bottom Right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="switch-row">
+            <div>
+              <strong>Flush to Screen Boundary</strong>
+              <div style="font-size: 0.7rem; color: var(--text-muted)">Snaps tab straight against screen edge</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="flushToEdge" onchange="updatePlacementSetting('flushToEdge', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-row" id="offsetControlsRow">
+          <label for="offsetX">Horizontal Margin (X Offset)</label>
+          <div class="range-container">
+            <input type="range" id="offsetX" min="0" max="100" step="2" value="28" oninput="updatePlacementSetting('offsetX', this.value)">
+            <span class="range-val" id="offsetXVal">28px</span>
+          </div>
+        </div>
+
+        <div class="control-row" id="offsetControlsRowY">
+          <label for="offsetY">Vertical Margin (Y Offset)</label>
+          <div class="range-container">
+            <input type="range" id="offsetY" min="0" max="100" step="2" value="28" oninput="updatePlacementSetting('offsetY', this.value)">
+            <span class="range-val" id="offsetYVal">28px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="switch-row">
+            <div>
+              <strong>Mirror Layout on Right Corners</strong>
+              <div style="font-size: 0.7rem; color: var(--text-muted)">Puts icon closest to outer screen edge</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="reverseOnRight" checked onchange="updatePlacementSetting('reverseOnRight', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Corner Designs & Shapes -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>2. Corner Design & Shapes</span>
+          <span>📐</span>
+        </div>
+
+        <div class="control-row">
+          <label>Corner Shape Geometry</label>
+          <div class="shapes-grid">
+            <div class="shape-card active" id="shape-onesided" onclick="setShapeGeometry('onesided')">
+              <div class="shape-preview-box" style="border-radius: 0 12px 12px 0;"></div>
+              <span class="shape-name">One-Sided Rounded</span>
+            </div>
+            <div class="shape-card" id="shape-singlecorner" onclick="setShapeGeometry('singlecorner')">
+              <div class="shape-preview-box" style="border-radius: 2px 12px 2px 2px;"></div>
+              <span class="shape-name">Single Corner Arc</span>
+            </div>
+            <div class="shape-card" id="shape-cornernotch" onclick="setShapeGeometry('cornernotch')">
+              <div class="shape-preview-box" style="border-radius: 12px 12px 12px 0;"></div>
+              <span class="shape-name">Corner Notch Tab</span>
+            </div>
+            <div class="shape-card" id="shape-square" onclick="setShapeGeometry('square')">
+              <div class="shape-preview-box" style="border-radius: 0;"></div>
+              <span class="shape-name">Cyber Square</span>
+            </div>
+            <div class="shape-card" id="shape-chamfer" onclick="setShapeGeometry('chamfer')">
+              <div class="shape-preview-box" style="clip-path: polygon(0 0, 75% 0, 100% 35%, 100% 100%, 0 100%);"></div>
+              <span class="shape-name">Cyber Chamfer Cut</span>
+            </div>
+            <div class="shape-card" id="shape-diagonalleaf" onclick="setShapeGeometry('diagonalleaf')">
+              <div class="shape-preview-box" style="border-radius: 12px 2px 12px 2px;"></div>
+              <span class="shape-name">Diagonal Curves</span>
+            </div>
+            <div class="shape-card" id="shape-squircle" onclick="setShapeGeometry('squircle')">
+              <div class="shape-preview-box" style="border-radius: 8px;"></div>
+              <span class="shape-name">Soft Squircle</span>
+            </div>
+            <div class="shape-card" id="shape-custom" onclick="setShapeGeometry('custom')">
+              <div class="shape-preview-box" style="border-radius: 2px 14px 14px 2px;"></div>
+              <span class="shape-name">Custom 4 Radii</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row" id="singleRadiusRow">
+          <label for="curveRadius">Curvature Radius</label>
+          <div class="range-container">
+            <input type="range" id="curveRadius" min="4" max="44" step="2" value="28" oninput="updateShapeSetting('curveRadius', this.value)">
+            <span class="range-val" id="curveRadiusVal">28px</span>
+          </div>
+        </div>
+
+        <!-- Custom Independent 4 Corner Radii (visible when custom shape is chosen) -->
+        <div id="customRadiiContainer" class="custom-radii-grid" style="display: none;">
+          <div class="custom-radii-item">
+            <label>Top-Left Radius</label>
+            <input type="range" id="radiusTL" min="0" max="40" step="2" value="0" oninput="updateCustomRadius('TL', this.value)">
+            <span class="range-val" id="radiusTLVal">0px</span>
+          </div>
+          <div class="custom-radii-item">
+            <label>Top-Right Radius</label>
+            <input type="range" id="radiusTR" min="0" max="40" step="2" value="28" oninput="updateCustomRadius('TR', this.value)">
+            <span class="range-val" id="radiusTRVal">28px</span>
+          </div>
+          <div class="custom-radii-item">
+            <label>Bottom-Right Radius</label>
+            <input type="range" id="radiusBR" min="0" max="40" step="2" value="28" oninput="updateCustomRadius('BR', this.value)">
+            <span class="range-val" id="radiusBRVal">28px</span>
+          </div>
+          <div class="custom-radii-item">
+            <label>Bottom-Left Radius</label>
+            <input type="range" id="radiusBL" min="0" max="40" step="2" value="0" oninput="updateCustomRadius('BL', this.value)">
+            <span class="range-val" id="radiusBLVal">0px</span>
+          </div>
+        </div>
+
+         <div class="control-row" style="margin-top: 12px;">
+          <div class="switch-row">
+            <div>
+              <strong>Corner Accent Stripe Bar</strong>
+              <div style="font-size: 0.7rem; color: var(--text-muted)">Adds vertical anchor bar along outer corner seam</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="showAccentBar" checked onchange="updateShapeSetting('showAccentBar', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <!-- Corner Accent Stripe Color Picker -->
+          <div class="control-row" id="accentBarColorRow" style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <label style="margin-bottom: 0; font-size: 0.78rem;">Accent Stripe Color</label>
+            <input type="color" id="accentBarColor" oninput="updateAccentBarColor(this.value)" style="width: 44px; height: 26px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none; outline: none;">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Corner Animations & Timing -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>3. Corner Animations & Timing</span>
+          <span>⚡</span>
+        </div>
+
+        <div class="control-row">
+          <label for="cornerAnimation">Corner Transition Animation</label>
+          <select id="cornerAnimation" onchange="updateAnimSetting('transitionType', this.value)">
+            <option value="corner-drawer" selected>Corner Drawer Slide (Edge Push & Pull)</option>
+            <option value="corner-pop">Corner Vertex Scale Pop (From Corner Point)</option>
+            <option value="corner-diagonal">Corner Diagonal 45° Eject (Mechanical Spring)</option>
+            <option value="corner-hinge">Corner Hinge Swing (Gate Flip from Wall)</option>
+            <option value="corner-vertical">Corner Elevator Slide (Floor / Ceiling Pop)</option>
+            <option value="corner-shutter">Corner Curtain Shutter (Edge Width Unfold)</option>
+            <option value="corner-glitch">Corner Cyber Glitch Snap (Edge Skew)</option>
+            <option value="corner-elastic">Corner Elastic Squash (Bouncy Spring)</option>
+            <option value="corner-fade">Corner Dissolve & Glide (Soft Blur)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="stayDuration">Hold Duration per Account</label>
+          <div class="range-container">
+            <input type="range" id="stayDuration" min="2" max="25" step="1" value="6" oninput="updateAnimSetting('stayDuration', this.value)">
+            <span class="range-val" id="stayDurationVal">6s</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="switch-row">
+            <div>
+              <strong>Auto-Rotate Accounts</strong>
+              <div style="font-size: 0.7rem; color: var(--text-muted)">Automatically cycles accounts on interval</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoRotate" checked onchange="updateAnimSetting('autoRotate', this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Themes & Palette -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>4. Palette & Aesthetics</span>
+          <span>🎨</span>
+        </div>
+
+        <div class="themes-grid">
+          <button class="theme-card active" id="theme-purple" onclick="applyThemePreset('purple')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #606497;"></span>
+              <span class="theme-dot" style="background-color: #7b84bf;"></span>
+              <span class="theme-dot" style="background-color: #ffffff;"></span>
+            </div>
+            <span class="theme-name">Lavender Slate</span>
+          </button>
+          <button class="theme-card" id="theme-pink" onclick="applyThemePreset('pink')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #f29bb2;"></span>
+              <span class="theme-dot" style="background-color: #eb6383;"></span>
+              <span class="theme-dot" style="background-color: #ffffff;"></span>
+            </div>
+            <span class="theme-name">Cozy Pink</span>
+          </button>
+          <button class="theme-card" id="theme-dark" onclick="applyThemePreset('dark')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #2c2e3e;"></span>
+              <span class="theme-dot" style="background-color: #494c62;"></span>
+              <span class="theme-dot" style="background-color: #d8f8b7;"></span>
+            </div>
+            <span class="theme-name">Lime Hacker</span>
+          </button>
+          <button class="theme-card" id="theme-navy" onclick="applyThemePreset('navy')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #1d243c;"></span>
+              <span class="theme-dot" style="background-color: #24335c;"></span>
+              <span class="theme-dot" style="background-color: #aaffe3;"></span>
+            </div>
+            <span class="theme-name">Sleek Navy</span>
+          </button>
+          <button class="theme-card" id="theme-sunset" onclick="applyThemePreset('sunset')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #e0564c;"></span>
+              <span class="theme-dot" style="background-color: #ff8c7a;"></span>
+              <span class="theme-dot" style="background-color: #fff4ea;"></span>
+            </div>
+            <span class="theme-name">Sunset Coral</span>
+          </button>
+          <button class="theme-card" id="theme-monochrome" onclick="applyThemePreset('monochrome')">
+            <div class="theme-preview-dots">
+              <span class="theme-dot" style="background-color: #18181b;"></span>
+              <span class="theme-dot" style="background-color: #3f3f46;"></span>
+              <span class="theme-dot" style="background-color: #fafafa;"></span>
+            </div>
+            <span class="theme-name">Monochrome</span>
+          </button>
+        </div>
+
+        <!-- Custom Theme Color Pickers -->
+        <div id="customThemeContainer" style="margin-top: 14px; background-color: var(--bg-card); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Custom Palette Colors</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Card BG</span>
+              <input type="color" id="customCardBg" oninput="updateCustomColor('cardBg', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Icon BG</span>
+              <input type="color" id="customIconBg" oninput="updateCustomColor('iconBg', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Icon SVG</span>
+              <input type="color" id="customIconColor" oninput="updateCustomColor('iconColor', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Label Text</span>
+              <input type="color" id="customLabelColor" oninput="updateCustomColor('labelColor', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Handle Text</span>
+              <input type="color" id="customHandleColor" oninput="updateCustomColor('handleColor', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 0.68rem; color: var(--text-muted);">Border/Glow</span>
+              <input type="color" id="customBorderColor" oninput="updateCustomColor('borderColor', this.value)" style="width: 32px; height: 30px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; background: none;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Typography & Fine Sizing -->
+        <div class="control-row" style="margin-top: 14px;">
+          <label for="fontSelect">Typography Font</label>
+          <select id="fontSelect" onchange="updateDesignSetting('font', this.value)">
+            <option value="'Sniglet', sans-serif">Cute Bubble (Sniglet)</option>
+            <option value="'Fredoka', sans-serif">Playful Rounded (Fredoka)</option>
+            <option value="'Inter', sans-serif">Clean Modern (Inter)</option>
+            <option value="'Nunito', sans-serif">Soft & Warm (Nunito)</option>
+            <option value="'Quicksand', sans-serif">Warm Geometric (Quicksand)</option>
+            <option value="'Orbitron', sans-serif">Cyber Sci-Fi (Orbitron)</option>
+            <option value="'Share Tech Mono', monospace">Digital (Tech Mono)</option>
+            <option value="'Google Sans Code', monospace">Developer Monospace</option>
+            <option value="'Noto Sans JP', sans-serif">Noto Sans Japanese</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="iconShape">Icon Frame Shape</label>
+          <select id="iconShape" onchange="updateDesignSetting('iconShape', this.value)">
+            <option value="square">Sharp Square (Modern Tech)</option>
+            <option value="rounded-square" selected>Squircle (Smooth Rounded)</option>
+            <option value="circle">Perfect Circle</option>
+            <option value="one-sided">Match One-Sided Curve</option>
+            <option value="off">Off (Frameless)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="cardScale">Banner Overall Scale</label>
+          <div class="range-container">
+            <input type="range" id="cardScale" min="0.7" max="1.8" step="0.05" value="1.1" oninput="updateDesignSetting('scale', this.value)">
+            <span class="range-val" id="cardScaleVal">1.1x</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="glowIntensity">Glow Bloom Intensity</label>
+          <div class="range-container">
+            <input type="range" id="glowIntensity" min="0" max="25" step="1" value="8" oninput="updateDesignSetting('glow', this.value)">
+            <span class="range-val" id="glowIntensityVal">8px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="borderWidth">Border Thickness</label>
+          <div class="range-container">
+            <input type="range" id="borderWidth" min="0" max="6" step="1" value="1" oninput="updateDesignSetting('borderWidth', this.value)">
+            <span class="range-val" id="borderWidthVal">1px</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Rotate Accounts List -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>5. Rotating Accounts List</span>
+          <span>📌</span>
+        </div>
+
+        <div class="accounts-list" id="accountsListContainer">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button class="btn btn-secondary" onclick="addSocialPlatform()" style="width: 100%; justify-content: center;">
+          ➕ Add Another Account
+        </button>
+      </section>
+    </aside>
+
+    <!-- Workspace Preview area -->
+    <main class="main-workspace">
+      <!-- Toolbar -->
+      <div class="workspace-toolbar">
+        <div class="toolbar-title">
+          <span>🖥️</span> Live Stream Simulator (16:9 Canvas)
+        </div>
+
+        <!-- Quick corner switch buttons right on toolbar -->
+        <div class="toolbar-corner-chips">
+          <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">Corner:</span>
+          <button class="corner-chip active" id="chip-bottom-left" onclick="setCornerPosition('bottom-left')">BL</button>
+          <button class="corner-chip" id="chip-bottom-right" onclick="setCornerPosition('bottom-right')">BR</button>
+          <button class="corner-chip" id="chip-top-left" onclick="setCornerPosition('top-left')">TL</button>
+          <button class="corner-chip" id="chip-top-right" onclick="setCornerPosition('top-right')">TR</button>
+        </div>
+
+        <div class="toolbar-actions" style="display: flex; align-items: center; gap: 14px;">
+          <!-- Guide toggle -->
+          <button class="btn btn-secondary btn-sm" onclick="toggleStreamGuides()" id="guideToggleBtn" title="Toggle 16:9 stream safe margin guides">
+            📐 Guides: ON
+          </button>
+
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Backdrop:</span>
+          <div class="bg-selector-grid">
+            <div class="bg-option bg-greenscreen active" title="Green Screen (Chroma Key)" onclick="changeScreenBg('greenscreen')"></div>
+            <div class="bg-option bg-dark" title="Dark Scene" onclick="changeScreenBg('dark')"></div>
+            <div class="bg-option bg-transparent" title="Transparent Checker" onclick="changeScreenBg('transparent')"></div>
+            <div class="bg-custom-wrapper" id="bgCustomWrapper" title="Custom Hex Backdrop Color" style="position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;">
+              <input type="color" id="bgCustomColor" value="#2a2c35" oninput="changeScreenBg('custom', this.value)" style="position: absolute; width: 160%; height: 160%; cursor: pointer; border: none; padding: 0; background: none; outline: none;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Screen container -->
+      <div class="screen-container" id="workspaceScreenContainer">
+        <div class="virtual-screen bg-greenscreen" id="previewMonitor">
+          <!-- Safe zone guides -->
+          <div class="stream-guides" id="streamGuides">
+            <div style="display: flex; justify-content: space-between;">
+              <span class="stream-guides-tag">TOP-LEFT CORNER SAFE ZONE</span>
+              <span class="stream-guides-tag">TOP-RIGHT CORNER SAFE ZONE</span>
+            </div>
+            <div style="text-align: center; color: rgba(255,255,255,0.12); font-size: 1.1rem; font-weight: 800; letter-spacing: 0.1em; user-select: none;">
+              1920 × 1080 STREAM PREVIEW
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span class="stream-guides-tag">BOTTOM-LEFT CORNER SAFE ZONE</span>
+              <span class="stream-guides-tag">BOTTOM-RIGHT CORNER SAFE ZONE</span>
+            </div>
+          </div>
+
+          <!-- Overlay Viewport containing corner anchor -->
+          <div class="overlay-viewport" id="overlayViewport">
+            <!-- Corner Anchor element placed dynamically into TL/TR/BL/BR -->
+            <div class="corner-anchor pos-bottom-left shape-onesided anim-corner-drawer" id="cornerAnchor">
+              <div class="corner-social-card has-accent-bar reverse-on-right" id="previewCard">
+                <!-- Outer Corner Accent Stripe Bar -->
+                <div class="corner-accent-bar" id="cornerAccentBar"></div>
+
+                <!-- Icon Box -->
+                <div class="social-icon-box" id="cardIconBox">
+                  <!-- SVG icon dynamically loaded -->
+                </div>
+
+                <!-- Text Block -->
+                <div class="social-text-block" id="cardTextBlock">
+                  <span class="social-label" id="cardLabel">follow me at</span>
+                  <span class="social-handle" id="cardHandle">myuudon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback buttons -->
+      <div class="workspace-controls">
+        <button class="btn btn-secondary" onclick="manualTransition('prev')" title="Previous Account">
+          <span>⏮️</span> Previous
+        </button>
+        <button class="btn btn-primary" id="playPauseBtn" onclick="togglePlayPause()" style="min-width: 130px; justify-content: center;">
+          <span>⏸️</span> Pause Cycle
+        </button>
+        <button class="btn btn-secondary" onclick="manualTransition('next')" title="Next Account">
+          Next <span>⏭️</span>
+        </button>
+        <button class="btn btn-secondary" onclick="triggerCornerReplay()" title="Re-trigger entrance animation">
+          <span>🔄</span> Replay Anim
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Exit OBS mode button -->
+  <button class="btn btn-primary exit-obs-mode-btn" onclick="exitObsMode()">
+    <span>🚪</span> Exit Overlay Mode (or Press ESC)
+  </button>
+
+  <!-- Setup modal guide -->
+  <div class="setup-modal-overlay" id="setupModal">
+    <div class="setup-modal-card">
+      <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:1.15rem; color:var(--text-muted); display:flex; align-items:center; gap:8px;">
+          <span>📐</span> Corner Social Rotator Setup Guide
+        </h2>
+        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding: 20px 22px; overflow-y:auto; max-height: 70vh;">
+        <ol class="setup-steps">
+          <li><strong>Option A: Direct Download (Recommended):</strong> Click <code>📥 Download .HTML</code> in the top bar. Save the file onto your streaming PC.</li>
+          <li>In <strong>OBS Studio</strong>, navigate to your live scene. Under <strong>Sources</strong>, click <code>+</code> and select <strong>Browser</strong>. Name it <code>Corner Social Rotator</code> or whatever you like.</li>
+          <li>Check the <strong>"Local file"</strong> checkbox and browse to your saved HTML file.</li>
+          <li>Set <strong>Width</strong> to <code>1920</code> and <strong>Height</strong> to <code>1080</code> (or your stream's canvas resolution). Leave CSS blank.</li>
+          <li><strong>Option B: Live Browser Capture:</strong> Click <code>🖥️ Enter Overlay Mode</code>, then use Window Capture or Browser Source pointing directly to this URL.</li>
+          <li><strong>Customizing in OBS:</strong> Right-click your Browser Source in OBS and select <strong>"Interact"</strong> to freely adjust handles, colors, corner positions, or shapes live while streaming!</li>
+        </ol>
+        <div style="background-color: var(--bg-card); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.8rem; margin-top: 14px;">
+          <strong>💡 Corner Tip:</strong> For true seamless corner integration, enable <strong>"Flush to Screen Boundary"</strong> and select <strong>"One-Sided Rounded"</strong>. The banner will hug the stream frame and expand smoothly into the game view!
+        </div>
+      </div>
+      <div style="padding: 14px 22px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="toggleSetupModal()">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Initial State for Standalone OBS File -->
+   <script id="embeddedState" type="application/json">{}</script>
+
+  <script>
+    // Platform SVGs (High Quality, Scalable)
+    const PLATFORM_ICONS = {
+      twitter: `<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      twitch: `<svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24"><path d="M19.589 6.686a4.866 4.866 0 0 1-3.296-1.17 4.795 4.795 0 0 1-1.412-3.216h-3.003v13.791a2.894 2.894 0 1 1-4.307-2.513l.004-3.151a5.952 5.952 0 1 0 7.306 5.664V9.528a11.1 11.1 0 0 0 5.617 1.597V8.122a7.994 7.994 0 0 1-1.077-.123 8.16 8.16 0 0 1-3.13-1.313z"/></svg>`,
+      kick: `<svg viewBox="0 0 24 24"><path d="M3 3h4.5v18H3V3zm9.5 5.5h-4.5v3.5h4.5V8.5zm3.5-4.5h-4.5v4.5H16V4zm4.5-1h-4.5v4.5h4.5V3zm-4.5 9h-4.5v3.5h4.5v-3.5zm3.5 3.5h-4.5V20H18v-4.5zm4.5 1h-4.5V21h4.5v-3.5z"/></svg>`,
+      discord: `<svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.093 13.093 0 0 1-1.873-.894.077.077 0 0 1-.008-.128c.126-.093.252-.19.372-.287a.075.075 0 0 1 .077-.011c3.92 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.009c.12.099.246.195.373.289a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 1-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.156 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.156 2.418z"/></svg>`,
+      bluesky: `<svg viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566 1.01 1 1.8 1 4.5c0 1.3.3 5.4 1.2 7.2 1.4 2.8 4.2 3.8 6.8 3.3-3.6 1-6.5 3.3-3 7 4.5 4.8 6-3.8 6-3.8s1.5 8.6 6 3.8c3.5-3.7.6-6-3-7 2.6.5 5.4-.5 6.8-3.3.9-1.8 1.2-5.9 1.2-7.2 0-2.7-1.566-3.49-4.202-1.695C16.046 4.747 13.087 8.686 12 10.8z"/></svg>`,
+      threads: `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.66 13.24c-.58.33-1.32.51-2.11.51-2.09 0-3.6-1.33-3.6-3.75s1.51-3.75 3.6-3.75c1.86 0 3.25 1.08 3.51 2.7h-1.42c-.22-.92-1.12-1.47-2.09-1.47-1.31 0-2.22.88-2.22 2.52s.91 2.52 2.22 2.52c.62 0 1.18-.18 1.55-.49v1.21z"/></svg>`,
+      spotify: `<svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.308-1.758-8.793-.963-.335.077-.67-.133-.746-.469-.077-.334.132-.67.467-.747 3.808-.87 7.076-.496 9.721 1.115.295.18.388.563.208.857zm1.226-2.723c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.849-.106-.974-.517-.125-.413.108-.849.518-.975 3.632-1.102 8.147-.568 11.235 1.332.367.226.483.707.258 1.069zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.129-1.165-.623-.15-.493.13-1.016.624-1.165 3.532-1.072 9.404-.866 13.115 1.337.444.263.588.84.324 1.284-.264.443-.838.59-1.279.323z"/></svg>`,
+      custom: `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+    };
+
+    // Preset Palettes
+    const THEME_PRESETS = {
+      purple: {
+        cardBg: '#606497',
+        iconBg: '#7b84bf',
+        iconColor: '#ffffff',
+        labelColor: '#a8aee0',
+        handleColor: '#ffffff',
+        borderColor: '#7b84bf',
+        accentBar: '#aaffe3',
+        font: "'Sniglet', sans-serif"
+      },
+      pink: {
+        cardBg: '#f29bb2',
+        iconBg: '#eb6383',
+        iconColor: '#ffffff',
+        labelColor: '#fff0f4',
+        handleColor: '#ffffff',
+        borderColor: '#eb6383',
+        accentBar: '#ffffff',
+        font: "'Nunito', sans-serif"
+      },
+      dark: {
+        cardBg: '#2c2e3e',
+        iconBg: '#494c62',
+        iconColor: '#d8f8b7',
+        labelColor: '#94a3b8',
+        handleColor: '#d8f8b7',
+        borderColor: '#3d405b',
+        accentBar: '#d8f8b7',
+        font: "'Orbitron', sans-serif"
+      },
+      navy: {
+        cardBg: '#1d243c',
+        iconBg: '#24335c',
+        iconColor: '#aaffe3',
+        labelColor: '#aaffe3',
+        handleColor: '#ffffff',
+        borderColor: '#2d3e75',
+        accentBar: '#aaffe3',
+        font: "'Inter', sans-serif"
+      },
+      sunset: {
+        cardBg: '#e0564c',
+        iconBg: '#ff8c7a',
+        iconColor: '#fff5eb',
+        labelColor: '#ffd1c9',
+        handleColor: '#ffffff',
+        borderColor: '#f07469',
+        accentBar: '#ffd166',
+        font: "'Fredoka', sans-serif"
+      },
+      monochrome: {
+        cardBg: '#18181b',
+        iconBg: '#27272a',
+        iconColor: '#fafafa',
+        labelColor: '#a1a1aa',
+        handleColor: '#ffffff',
+        borderColor: '#3f3f46',
+        accentBar: '#ffffff',
+        font: "'Google Sans Code', monospace"
+      }
+    };
+
+    // State Configuration
+    let state = {
+      // Corner & Geometry Placement
+      cornerPosition: 'bottom-left', // 'top-left', 'top-right', 'bottom-left', 'bottom-right'
+      flushToEdge: false,
+      offsetX: 28,
+      offsetY: 28,
+      reverseOnRight: true,
+
+      // Shape Style
+      shapeGeometry: 'onesided', // 'onesided', 'singlecorner', 'cornernotch', 'square', 'chamfer', 'diagonalleaf', 'squircle', 'custom'
+      curveRadius: 28,
+      showAccentBar: true,
+      accentBarColor: '#aaffe3',
+      customRadii: { TL: 0, TR: 28, BR: 28, BL: 0 },
+
+      // Animation Settings
+      transitionType: 'corner-drawer',
+      stayDuration: 6,
+      autoRotate: true,
+
+      // Aesthetics
+      presetName: 'purple',
+      font: "'Sniglet', sans-serif",
+      iconShape: 'rounded-square',
+      scale: 1.1,
+      glow: 8,
+      borderWidth: 1,
+
+      // Custom Color Overrides
+      customTheme: {
+        cardBg: '#606497',
+        iconBg: '#7b84bf',
+        iconColor: '#ffffff',
+        labelColor: '#a8aee0',
+        handleColor: '#ffffff',
+        borderColor: '#7b84bf',
+        accentBar: '#aaffe3'
+      },
+
+      // Accounts list
+      platforms: [
+        { id: '1', type: 'twitter', label: 'find me at', handle: 'myuudon' },
+        { id: '2', type: 'twitch', label: 'live stream on', handle: 'myuu_live' },
+        { id: '3', type: 'youtube', label: 'watch clips at', handle: 'myuuVODs' },
+        { id: '4', type: 'discord', label: 'join community', handle: 'discord.gg/myuu' }
+      ]
+    };
+
+    let currentIndex = 0;
+    let rotationTimer = null;
+    let isPlaying = true;
+    let guidesVisible = true;
+
+    const STORAGE_KEY = 'corner_social_rotator_obs_v1';
+
+    // Storage persistence
+    function saveSetup() {
+      try {
+        const payload = JSON.stringify(state);
+        try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+        const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
+      } catch (err) {
+        console.warn('Could not save config:', err);
+      }
+    }
+
+    function loadSetup() {
+      try {
+        let savedRaw = null;
+        try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (!savedRaw && document.cookie) {
+          const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+          if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
+        }
+        // If no saved local storage/cookie, check baked-in embedded state
+        if (!savedRaw) {
+          const embeddedEl = document.getElementById('embeddedState');
+          if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
+            savedRaw = embeddedEl.textContent.trim();
+          }
+        }
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load config:', err);
+      }
+    }
+
+    // Sync UI with state
+    function syncUIFromState() {
+      // Corner buttons
+      document.querySelectorAll('.corner-btn').forEach(btn => btn.classList.remove('active'));
+      const cornerBtn = document.getElementById(`corner-${state.cornerPosition}`);
+      if (cornerBtn) cornerBtn.classList.add('active');
+
+      document.querySelectorAll('.corner-chip').forEach(chip => chip.classList.remove('active'));
+      const cornerChip = document.getElementById(`chip-${state.cornerPosition}`);
+      if (cornerChip) cornerChip.classList.add('active');
+
+      // Placement inputs
+      document.getElementById('flushToEdge').checked = state.flushToEdge;
+      document.getElementById('offsetX').value = state.offsetX;
+      document.getElementById('offsetXVal').textContent = state.offsetX + 'px';
+      document.getElementById('offsetY').value = state.offsetY;
+      document.getElementById('offsetYVal').textContent = state.offsetY + 'px';
+      document.getElementById('reverseOnRight').checked = state.reverseOnRight;
+
+      const offsetRowX = document.getElementById('offsetControlsRow');
+      const offsetRowY = document.getElementById('offsetControlsRowY');
+      if (state.flushToEdge) {
+        offsetRowX.style.opacity = '0.4';
+        offsetRowY.style.opacity = '0.4';
+      } else {
+        offsetRowX.style.opacity = '1';
+        offsetRowY.style.opacity = '1';
+      }
+
+      // Shape buttons
+      document.querySelectorAll('.shape-card').forEach(c => c.classList.remove('active'));
+      const activeShapeCard = document.getElementById(`shape-${state.shapeGeometry}`);
+      if (activeShapeCard) activeShapeCard.classList.add('active');
+
+      document.getElementById('curveRadius').value = state.curveRadius;
+      document.getElementById('curveRadiusVal').textContent = state.curveRadius + 'px';
+      document.getElementById('showAccentBar').checked = state.showAccentBar;
+
+      // Accent stripe row visibility and value sync
+      const accentBarColorRow = document.getElementById('accentBarColorRow');
+      if (accentBarColorRow) {
+        accentBarColorRow.style.display = state.showAccentBar ? 'flex' : 'none';
+      }
+      const accentBarColorInput = document.getElementById('accentBarColor');
+      if (accentBarColorInput) {
+        accentBarColorInput.value = state.accentBarColor || '#aaffe3';
+      }
+
+      // Custom radii
+      const customRadiiContainer = document.getElementById('customRadiiContainer');
+      const singleRadiusRow = document.getElementById('singleRadiusRow');
+      if (state.shapeGeometry === 'custom') {
+        customRadiiContainer.style.display = 'grid';
+        singleRadiusRow.style.display = 'none';
+      } else {
+        customRadiiContainer.style.display = 'none';
+        singleRadiusRow.style.display = 'block';
+      }
+
+      if (state.customRadii) {
+        document.getElementById('radiusTL').value = state.customRadii.TL;
+        document.getElementById('radiusTLVal').textContent = state.customRadii.TL + 'px';
+        document.getElementById('radiusTR').value = state.customRadii.TR;
+        document.getElementById('radiusTRVal').textContent = state.customRadii.TR + 'px';
+        document.getElementById('radiusBR').value = state.customRadii.BR;
+        document.getElementById('radiusBRVal').textContent = state.customRadii.BR + 'px';
+        document.getElementById('radiusBL').value = state.customRadii.BL;
+        document.getElementById('radiusBLVal').textContent = state.customRadii.BL + 'px';
+      }
+
+      // Animation inputs
+      document.getElementById('cornerAnimation').value = state.transitionType;
+      document.getElementById('stayDuration').value = state.stayDuration;
+      document.getElementById('stayDurationVal').textContent = state.stayDuration + 's';
+      document.getElementById('autoRotate').checked = state.autoRotate;
+
+      // Theme
+      document.querySelectorAll('.theme-card').forEach(t => t.classList.remove('active'));
+      const activeThemeBtn = document.getElementById(`theme-${state.presetName}`);
+      if (activeThemeBtn) activeThemeBtn.classList.add('active');
+
+      if (state.customTheme) {
+        document.getElementById('customCardBg').value = state.customTheme.cardBg;
+        document.getElementById('customIconBg').value = state.customTheme.iconBg;
+        document.getElementById('customIconColor').value = state.customTheme.iconColor;
+        document.getElementById('customLabelColor').value = state.customTheme.labelColor;
+        document.getElementById('customHandleColor').value = state.customTheme.handleColor;
+        document.getElementById('customBorderColor').value = state.customTheme.borderColor;
+      }
+
+      // Aesthetic ranges
+      document.getElementById('fontSelect').value = state.font;
+      document.getElementById('iconShape').value = state.iconShape;
+      document.getElementById('cardScale').value = state.scale;
+      document.getElementById('cardScaleVal').textContent = state.scale + 'x';
+      document.getElementById('glowIntensity').value = state.glow;
+      document.getElementById('glowIntensityVal').textContent = state.glow + 'px';
+      document.getElementById('borderWidth').value = state.borderWidth;
+      document.getElementById('borderWidthVal').textContent = state.borderWidth + 'px';
+
+      renderPlatformsListControls();
+      applyStyleVariables();
+      renderCardData();
+      startRotationTimer();
+    }
+
+    // Corner Position Setting
+    function setCornerPosition(pos) {
+      state.cornerPosition = pos;
+
+      document.querySelectorAll('.corner-btn').forEach(btn => btn.classList.remove('active'));
+      const btn = document.getElementById(`corner-${pos}`);
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.corner-chip').forEach(chip => chip.classList.remove('active'));
+      const chip = document.getElementById(`chip-${pos}`);
+      if (chip) chip.classList.add('active');
+
+      applyStyleVariables();
+      saveSetup();
+      triggerCornerReplay();
+    }
+
+    // Shape Geometry Setting
+    function setShapeGeometry(shape) {
+      state.shapeGeometry = shape;
+
+      document.querySelectorAll('.shape-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById(`shape-${shape}`);
+      if (card) card.classList.add('active');
+
+      const customRadiiContainer = document.getElementById('customRadiiContainer');
+      const singleRadiusRow = document.getElementById('singleRadiusRow');
+      if (shape === 'custom') {
+        customRadiiContainer.style.display = 'grid';
+        singleRadiusRow.style.display = 'none';
+      } else {
+        customRadiiContainer.style.display = 'none';
+        singleRadiusRow.style.display = 'block';
+      }
+
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    // Placement Setting Wrappers
+    function updatePlacementSetting(key, val) {
+      if (key === 'flushToEdge') {
+        state.flushToEdge = val;
+        const offsetRowX = document.getElementById('offsetControlsRow');
+        const offsetRowY = document.getElementById('offsetControlsRowY');
+        if (val) {
+          offsetRowX.style.opacity = '0.4';
+          offsetRowY.style.opacity = '0.4';
+        } else {
+          offsetRowX.style.opacity = '1';
+          offsetRowY.style.opacity = '1';
+        }
+      } else if (key === 'offsetX' || key === 'offsetY') {
+        state[key] = parseInt(val);
+        document.getElementById(`${key}Val`).textContent = val + 'px';
+      } else {
+        state[key] = val;
+      }
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    // Shape Setting Wrappers
+    function updateShapeSetting(key, val) {
+      if (key === 'curveRadius') {
+        state.curveRadius = parseInt(val);
+        document.getElementById('curveRadiusVal').textContent = val + 'px';
+      } else {
+        state[key] = val;
+        if (key === 'showAccentBar') {
+          const accentBarColorRow = document.getElementById('accentBarColorRow');
+          if (accentBarColorRow) {
+            accentBarColorRow.style.display = val ? 'flex' : 'none';
+          }
+        }
+      }
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    function updateAccentBarColor(val) {
+      state.accentBarColor = val;
+      if (state.customTheme) {
+        state.customTheme.accentBar = val;
+      }
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    function updateCustomRadius(corner, val) {
+      if (!state.customRadii) state.customRadii = { TL: 0, TR: 28, BR: 28, BL: 0 };
+      state.customRadii[corner] = parseInt(val);
+      document.getElementById(`radius${corner}Val`).textContent = val + 'px';
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    // Animation Setting Wrappers
+    function updateAnimSetting(key, val) {
+      if (key === 'stayDuration') {
+        state.stayDuration = parseInt(val);
+        document.getElementById('stayDurationVal').textContent = val + 's';
+        startRotationTimer();
+      } else if (key === 'autoRotate') {
+        state.autoRotate = val;
+        startRotationTimer();
+      } else if (key === 'transitionType') {
+        state.transitionType = val;
+        applyStyleVariables();
+        triggerCornerReplay();
+      } else {
+        state[key] = val;
+      }
+      saveSetup();
+    }
+
+    // Aesthetic Setting Wrappers
+    function updateDesignSetting(key, val) {
+      if (key === 'scale') {
+        state.scale = parseFloat(val);
+        document.getElementById('cardScaleVal').textContent = val + 'x';
+      } else if (key === 'glow') {
+        state.glow = parseInt(val);
+        document.getElementById('glowIntensityVal').textContent = val + 'px';
+      } else if (key === 'borderWidth') {
+        state.borderWidth = parseInt(val);
+        document.getElementById('borderWidthVal').textContent = val + 'px';
+      } else {
+        state[key] = val;
+      }
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    // Palette Presets & Custom Colors
+    function applyThemePreset(themeName) {
+      state.presetName = themeName;
+      state.font = THEME_PRESETS[themeName].font;
+
+      document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+      const activeBtn = document.getElementById(`theme-${themeName}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.getElementById('fontSelect').value = state.font;
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    function updateCustomColor(key, val) {
+      state.presetName = 'custom';
+      if (!state.customTheme) {
+        state.customTheme = Object.assign({}, THEME_PRESETS.purple);
+      }
+      state.customTheme[key] = val;
+
+      document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+      applyStyleVariables();
+      saveSetup();
+    }
+
+    // Apply all state to CSS & DOM elements
+    function applyStyleVariables() {
+      const anchor = document.getElementById('cornerAnchor');
+      const card = document.getElementById('previewCard');
+      const theme = (state.presetName === 'custom' && state.customTheme) ? state.customTheme : THEME_PRESETS[state.presetName];
+
+      // Reset positioning classes
+      anchor.className = `corner-anchor pos-${state.cornerPosition} shape-${state.shapeGeometry} anim-${state.transitionType}`;
+      if (state.flushToEdge) {
+        anchor.classList.add('flush-to-edge');
+      }
+
+      // Reverse on right corners
+      if (state.reverseOnRight) {
+        card.classList.add('reverse-on-right');
+      } else {
+        card.classList.remove('reverse-on-right');
+      }
+
+      // Accent stripe bar
+      if (state.showAccentBar) {
+        card.classList.add('has-accent-bar');
+      } else {
+        card.classList.remove('has-accent-bar');
+      }
+
+      // Offsets
+      anchor.style.setProperty('--corner-offset-x', state.offsetX + 'px');
+      anchor.style.setProperty('--corner-offset-y', state.offsetY + 'px');
+
+      // Radii values
+      card.style.setProperty('--radius-val', state.curveRadius + 'px');
+      if (state.customRadii) {
+        card.style.setProperty('--r-tl', state.customRadii.TL + 'px');
+        card.style.setProperty('--r-tr', state.customRadii.TR + 'px');
+        card.style.setProperty('--r-br', state.customRadii.BR + 'px');
+        card.style.setProperty('--r-bl', state.customRadii.BL + 'px');
+      }
+
+      // Palette CSS variables
+      card.style.setProperty('--card-bg', theme.cardBg);
+      card.style.setProperty('--card-icon-bg', theme.iconBg);
+      card.style.setProperty('--card-icon-color', theme.iconColor);
+      card.style.setProperty('--card-label-color', theme.labelColor);
+      card.style.setProperty('--card-handle-color', theme.handleColor);
+      card.style.setProperty('--card-border-color', theme.borderColor);
+      card.style.setProperty('--card-accent-bar', state.accentBarColor || theme.accentBar || theme.iconColor);
+
+      // Aesthetic modifiers
+      card.style.setProperty('--card-scale', state.scale);
+      card.style.setProperty('--card-glow', state.glow + 'px');
+      card.style.setProperty('--card-border-width', state.borderWidth + 'px');
+      card.style.fontFamily = state.font;
+
+      // Icon Shape
+      const iconBox = document.getElementById('cardIconBox');
+      if (state.iconShape === 'square') {
+        iconBox.style.borderRadius = '0px';
+        iconBox.style.backgroundColor = '';
+      } else if (state.iconShape === 'circle') {
+        iconBox.style.borderRadius = '50%';
+        iconBox.style.backgroundColor = '';
+      } else if (state.iconShape === 'rounded-square') {
+        iconBox.style.borderRadius = '10px';
+        iconBox.style.backgroundColor = '';
+      } else if (state.iconShape === 'one-sided') {
+        iconBox.style.borderRadius = '0 12px 12px 0';
+        iconBox.style.backgroundColor = '';
+      } else if (state.iconShape === 'off') {
+        iconBox.style.borderRadius = '0px';
+        iconBox.style.backgroundColor = 'transparent';
+      }
+    }
+
+    // Render active account in banner
+    function renderCardData() {
+      if (state.platforms.length === 0) return;
+      const current = state.platforms[currentIndex];
+
+      const iconBox = document.getElementById('cardIconBox');
+      iconBox.innerHTML = PLATFORM_ICONS[current.type] || PLATFORM_ICONS.custom;
+
+      document.getElementById('cardLabel').textContent = current.label;
+      document.getElementById('cardHandle').textContent = current.handle;
+    }
+
+    // Accounts list editor in sidebar
+    function renderPlatformsListControls() {
+      const container = document.getElementById('accountsListContainer');
+      container.innerHTML = '';
+
+      state.platforms.forEach((platform, index) => {
+        const item = document.createElement('div');
+        item.className = 'account-item';
+        item.innerHTML = `
+          <div class="account-item-header">
+            <span class="account-drag-info">
+              <span>📍</span> Entry #${index + 1}
+            </span>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(${index}, -1)" title="Move Up">▲</button>
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(${index}, 1)" title="Move Down">▼</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePlatform(${index})" title="Delete Account">✖</button>
+            </div>
+          </div>
+
+          <div class="account-row-inputs">
+            <div>
+              <label style="font-size: 0.72rem;">Platform</label>
+              <select onchange="updatePlatformField(${index}, 'type', this.value)" style="padding: 5px 8px; font-size: 0.78rem;">
+                <option value="twitter" ${platform.type === 'twitter' ? 'selected' : ''}>Twitter / X</option>
+                <option value="twitch" ${platform.type === 'twitch' ? 'selected' : ''}>Twitch</option>
+                <option value="youtube" ${platform.type === 'youtube' ? 'selected' : ''}>YouTube</option>
+                <option value="instagram" ${platform.type === 'instagram' ? 'selected' : ''}>Instagram</option>
+                <option value="tiktok" ${platform.type === 'tiktok' ? 'selected' : ''}>TikTok</option>
+                <option value="kick" ${platform.type === 'kick' ? 'selected' : ''}>Kick</option>
+                <option value="discord" ${platform.type === 'discord' ? 'selected' : ''}>Discord</option>
+                <option value="bluesky" ${platform.type === 'bluesky' ? 'selected' : ''}>Bluesky</option>
+                <option value="threads" ${platform.type === 'threads' ? 'selected' : ''}>Threads</option>
+                <option value="spotify" ${platform.type === 'spotify' ? 'selected' : ''}>Spotify</option>
+                <option value="custom" ${platform.type === 'custom' ? 'selected' : ''}>Other / Custom</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.72rem;">Prefix Label</label>
+              <input type="text" value="${platform.label}" oninput="updatePlatformField(${index}, 'label', this.value)" placeholder="e.g. follow me" style="padding: 5px 8px; font-size: 0.78rem;">
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: 0;">
+            <label style="font-size: 0.72rem;">Username Handle</label>
+            <input type="text" value="${platform.handle}" oninput="updatePlatformField(${index}, 'handle', this.value)" placeholder="e.g. your_handle" style="padding: 5px 8px; font-size: 0.78rem;">
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function addSocialPlatform() {
+      const newId = (state.platforms.length + 1).toString();
+      state.platforms.push({
+        id: newId,
+        type: 'twitch',
+        label: 'follow me at',
+        handle: 'streamer_name'
+      });
+      renderPlatformsListControls();
+      renderCardData();
+      saveSetup();
+    }
+
+    function deletePlatform(index) {
+      if (state.platforms.length <= 1) {
+        alert('You must have at least one social media account entry!');
+        return;
+      }
+      state.platforms.splice(index, 1);
+      if (currentIndex >= state.platforms.length) {
+        currentIndex = 0;
+      }
+      renderPlatformsListControls();
+      renderCardData();
+      saveSetup();
+    }
+
+    function movePlatform(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= state.platforms.length) return;
+      const temp = state.platforms[index];
+      state.platforms[index] = state.platforms[target];
+      state.platforms[target] = temp;
+      renderPlatformsListControls();
+      renderCardData();
+      saveSetup();
+    }
+
+    function updatePlatformField(index, field, value) {
+      state.platforms[index][field] = value;
+      renderCardData();
+      saveSetup();
+    }
+
+    // Corner Transition Engine
+    function triggerCornerTransition(direction = 'next') {
+      const card = document.getElementById('previewCard');
+
+      // 1. Exit animation
+      card.classList.remove('anim-enter');
+      card.classList.add('anim-exit');
+
+      setTimeout(() => {
+        // 2. Change account data pointer
+        if (direction === 'next') {
+          currentIndex = (currentIndex + 1) % state.platforms.length;
+        } else {
+          currentIndex = (currentIndex - 1 + state.platforms.length) % state.platforms.length;
+        }
+        renderCardData();
+
+        // 3. Enter animation
+        card.classList.remove('anim-exit');
+        card.classList.add('anim-enter');
+
+        setTimeout(() => {
+          card.classList.remove('anim-enter');
+        }, 420);
+      }, 400);
+    }
+
+    function triggerCornerReplay() {
+      const card = document.getElementById('previewCard');
+      card.classList.remove('anim-enter');
+      card.classList.add('anim-exit');
+
+      setTimeout(() => {
+        card.classList.remove('anim-exit');
+        card.classList.add('anim-enter');
+
+        setTimeout(() => {
+          card.classList.remove('anim-enter');
+        }, 420);
+      }, 200);
+    }
+
+    // Timer & playback controls
+    function startRotationTimer() {
+      clearInterval(rotationTimer);
+      if (state.autoRotate && isPlaying) {
+        rotationTimer = setInterval(() => {
+          triggerCornerTransition('next');
+        }, state.stayDuration * 1000);
+      }
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('playPauseBtn');
+      if (isPlaying) {
+        btn.innerHTML = '<span>⏸️</span> Pause Cycle';
+        startRotationTimer();
+      } else {
+        btn.innerHTML = '<span>▶️</span> Resume Cycle';
+        clearInterval(rotationTimer);
+      }
+    }
+
+    function manualTransition(dir) {
+      clearInterval(rotationTimer);
+      triggerCornerTransition(dir);
+      startRotationTimer();
+    }
+
+    // Backdrop controls
+    function changeScreenBg(mode, customHex = null) {
+      const monitor = document.getElementById('previewMonitor');
+      monitor.className = `virtual-screen bg-${mode}`;
+      monitor.style.backgroundColor = '';
+
+      if (mode === 'custom' && customHex) {
+        monitor.className = 'virtual-screen';
+        monitor.style.backgroundColor = customHex;
+      }
+
+      document.querySelectorAll('.bg-option, .bg-custom-wrapper').forEach(el => el.classList.remove('active'));
+      if (mode === 'custom') {
+        const wrapper = document.getElementById('bgCustomWrapper');
+        if (wrapper) wrapper.classList.add('active');
+      } else {
+        const activeBtn = document.querySelector(`.bg-${mode}`);
+        if (activeBtn) activeBtn.classList.add('active');
+      }
+    }
+
+    function toggleStreamGuides() {
+      guidesVisible = !guidesVisible;
+      const guides = document.getElementById('streamGuides');
+      const btn = document.getElementById('guideToggleBtn');
+      if (guidesVisible) {
+        guides.classList.remove('hidden');
+        btn.textContent = '📐 Guides: ON';
+      } else {
+        guides.classList.add('hidden');
+        btn.textContent = '📐 Guides: OFF';
+      }
+    }
+
+    // OBS Studio Mode Toggle
+    function enterObsMode() {
+      document.body.classList.add('obs-mode');
+
+      const toast = document.createElement('div');
+      toast.className = 'obs-indicator-toast';
+      toast.id = 'obsModeToast';
+      toast.innerHTML = `
+        <span>💡</span>
+        <span>Overlay Mode Active. Press <strong>ESC</strong> or hover bottom screen to exit.</span>
+      `;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast) toast.remove();
+      }, 5000);
+    }
+
+    function exitObsMode() {
+      document.body.classList.remove('obs-mode');
+      const toast = document.getElementById('obsModeToast');
+      if (toast) toast.remove();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') exitObsMode();
+    });
+
+    function toggleSetupModal() {
+      const modal = document.getElementById('setupModal');
+      const cur = modal.style.display;
+      modal.style.display = cur === 'flex' ? 'none' : 'flex';
+    }
+
+    // Download standalone HTML file with current state baked in
+    function downloadAsHtml() {
+      // Bake current state into embedded script tag
+      const embeddedEl = document.getElementById('embeddedState');
+      if (embeddedEl) {
+        embeddedEl.textContent = JSON.stringify(state);
+      }
+
+      const docContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'corner_social_rotator_obs.html';
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 100);
+    }
+
+    // Startup Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSetup();
+      syncUIFromState();
+    });
+  </script>
+</body>
+</html>
