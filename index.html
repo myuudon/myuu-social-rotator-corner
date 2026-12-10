@@ -864,8 +864,6 @@
       border-radius: var(--radius-val, 24px) 0px var(--radius-val, 24px) var(--radius-val, 24px);
     }
 
-
-
     /* 5. Cyber Chamfer (Angled Sliced Corners) */
     .shape-chamfer.pos-bottom-left .corner-social-card {
       border-radius: 0;
@@ -1338,10 +1336,10 @@
         <h1>This is a ~Social Media Rotator, Corner Ver~ <sup>from myuu</sup></h1>
         <span>A simple social media rotator, this time on corners!</span>
       </div>
-      <span class="badge">Ver 1.1</span>
+      <span class="badge">Ver 1.2</span>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download as ready-to-use HTML file">
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download as ready-to-use HTML file with baked-in settings">
         <span>📥</span> Download .HTML
       </button>
       <button class="btn btn-secondary" onclick="toggleSetupModal()" title="View OBS Studio Setup Guide">
@@ -1404,7 +1402,7 @@
           </div>
         </div>
 
-        <div class="control-row" id="offsetControlsRow">
+        <div class="control-row" id="offsetControlsRow" style="opacity: 1;">
           <label for="offsetX">Horizontal Margin (X Offset)</label>
           <div class="range-container">
             <input type="range" id="offsetX" min="0" max="100" step="2" value="28" oninput="updatePlacementSetting('offsetX', this.value)">
@@ -1412,7 +1410,7 @@
           </div>
         </div>
 
-        <div class="control-row" id="offsetControlsRowY">
+        <div class="control-row" id="offsetControlsRowY" style="opacity: 1;">
           <label for="offsetY">Vertical Margin (Y Offset)</label>
           <div class="range-container">
             <input type="range" id="offsetY" min="0" max="100" step="2" value="28" oninput="updatePlacementSetting('offsetY', this.value)">
@@ -1475,7 +1473,7 @@
           </div>
         </div>
 
-        <div class="control-row" id="singleRadiusRow">
+        <div class="control-row" id="singleRadiusRow" style="display: block;">
           <label for="curveRadius">Curvature Radius</label>
           <div class="range-container">
             <input type="range" id="curveRadius" min="0" max="44" step="2" value="28" oninput="updateShapeSetting('curveRadius', this.value)">
@@ -1742,9 +1740,85 @@
           <span>📌</span>
         </div>
 
-        <div class="accounts-list" id="accountsListContainer">
-          <!-- Populated dynamically -->
-        </div>
+        <div class="accounts-list" id="accountsListContainer"><div class="account-item">
+          <div class="account-item-header">
+            <span class="account-drag-info">
+              <span>📍</span> Entry #1
+            </span>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(0, -1)" title="Move Up">▲</button>
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(0, 1)" title="Move Down">▼</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePlatform(0)" title="Delete Account">✖</button>
+            </div>
+          </div>
+
+          <div class="account-row-inputs">
+            <div>
+              <label style="font-size: 0.72rem;">Platform</label>
+              <select onchange="updatePlatformField(0, 'type', this.value)" style="padding: 5px 8px; font-size: 0.78rem;">
+                <option value="twitter" selected="">Twitter / X</option>
+                <option value="twitch">Twitch</option>
+                <option value="youtube">YouTube</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="kick">Kick</option>
+                <option value="discord">Discord</option>
+                <option value="bluesky">Bluesky</option>
+                <option value="threads">Threads</option>
+                <option value="spotify">Spotify</option>
+                <option value="custom">Other / Custom</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.72rem;">Prefix Label</label>
+              <input type="text" value="find me at" oninput="updatePlatformField(0, 'label', this.value)" placeholder="e.g. follow me" style="padding: 5px 8px; font-size: 0.78rem;">
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: 0;">
+            <label style="font-size: 0.72rem;">Username Handle</label>
+            <input type="text" value="myuudon" oninput="updatePlatformField(0, 'handle', this.value)" placeholder="e.g. your_handle" style="padding: 5px 8px; font-size: 0.78rem;">
+          </div>
+        </div><div class="account-item">
+          <div class="account-item-header">
+            <span class="account-drag-info">
+              <span>📍</span> Entry #2
+            </span>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(1, -1)" title="Move Up">▲</button>
+              <button class="btn btn-secondary btn-sm" onclick="movePlatform(1, 1)" title="Move Down">▼</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePlatform(1)" title="Delete Account">✖</button>
+            </div>
+          </div>
+
+          <div class="account-row-inputs">
+            <div>
+              <label style="font-size: 0.72rem;">Platform</label>
+              <select onchange="updatePlatformField(1, 'type', this.value)" style="padding: 5px 8px; font-size: 0.78rem;">
+                <option value="twitter">Twitter / X</option>
+                <option value="twitch" selected="">Twitch</option>
+                <option value="youtube">YouTube</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="kick">Kick</option>
+                <option value="discord">Discord</option>
+                <option value="bluesky">Bluesky</option>
+                <option value="threads">Threads</option>
+                <option value="spotify">Spotify</option>
+                <option value="custom">Other / Custom</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.72rem;">Prefix Label</label>
+              <input type="text" value="live stream on" oninput="updatePlatformField(1, 'label', this.value)" placeholder="e.g. follow me" style="padding: 5px 8px; font-size: 0.78rem;">
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-bottom: 0;">
+            <label style="font-size: 0.72rem;">Username Handle</label>
+            <input type="text" value="myuu_live" oninput="updatePlatformField(1, 'handle', this.value)" placeholder="e.g. your_handle" style="padding: 5px 8px; font-size: 0.78rem;">
+          </div>
+        </div></div>
 
         <button class="btn btn-secondary" onclick="addSocialPlatform()" style="width: 100%; justify-content: center;">
           ➕ Add Another Account
@@ -1763,7 +1837,6 @@
 		  <li>But if it doesn't work, then let me know!</li>
 		  <li>I'll do more, if I got bored
 		</li></ul>
-		
       </div>
     </aside>
 
@@ -1822,19 +1895,17 @@
           <!-- Overlay Viewport containing corner anchor -->
           <div class="overlay-viewport" id="overlayViewport">
             <!-- Corner Anchor element placed dynamically into TL/TR/BL/BR -->
-            <div class="corner-anchor pos-bottom-left shape-onesided anim-corner-drawer" id="cornerAnchor">
-              <div class="corner-social-card has-accent-bar reverse-on-right" id="previewCard">
+            <div class="corner-anchor pos-bottom-left shape-onesided anim-corner-drawer" id="cornerAnchor" style="--corner-offset-x: 28px; --corner-offset-y: 28px;">
+              <div class="corner-social-card has-accent-bar reverse-on-right" id="previewCard" style="--radius-val: 28px; --r-tl: 0px; --r-tr: 28px; --r-br: 28px; --r-bl: 0px; --card-bg: #606497; --card-icon-bg: #7b84bf; --card-icon-color: #ffffff; --card-label-color: #a8aee0; --card-handle-color: #ffffff; --card-border-color: #7b84bf; --card-accent-bar: #aaffe3; --card-scale: 1.1; --card-glow: 8px; --card-shadow-y: 8px; --card-shadow-blur: 24px; --card-shadow-opacity: 0.35; --card-border-width: 1px; font-family: Sniglet, sans-serif;">
                 <!-- Outer Corner Accent Stripe Bar -->
                 <div class="corner-accent-bar" id="cornerAccentBar"></div>
 
                 <!-- Icon Box -->
-                <div class="social-icon-box" id="cardIconBox">
-                  <!-- SVG icon dynamically loaded -->
-                </div>
+                <div class="social-icon-box" id="cardIconBox" style="border-radius: 10px;"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></div>
 
                 <!-- Text Block -->
                 <div class="social-text-block" id="cardTextBlock">
-                  <span class="social-label" id="cardLabel">follow me at</span>
+                  <span class="social-label" id="cardLabel">find me at</span>
                   <span class="social-handle" id="cardHandle">myuudon</span>
                 </div>
               </div>
@@ -1977,7 +2048,7 @@
       }
     };
 
-    // State Configuration (Includes 2 default accounts)
+    // State Configuration (Includes 2 default accounts) - BAKED DIRECTLY ON DOWNLOAD
     let state = {
       // Corner & Geometry Placement
       cornerPosition: 'bottom-left', // 'top-left', 'top-right', 'bottom-left', 'bottom-right'
@@ -2024,7 +2095,8 @@
       platforms: [
         { id: '1', type: 'twitter', label: 'find me at', handle: 'myuudon' },
         { id: '2', type: 'twitch', label: 'live stream on', handle: 'myuu_live' }
-      ]
+      ],
+      fileId: 'default'
     };
 
     let currentIndex = 0;
@@ -2032,7 +2104,8 @@
     let isPlaying = true;
     let guidesVisible = true;
 
-    const STORAGE_KEY = 'corner_social_rotator_obs_v2';
+    // Storage Key isolates different downloaded copies so they don't overwrite each other
+    const STORAGE_KEY = 'corner_social_rotator_obs_v2_' + (state.fileId || 'default');
 
     // Storage persistence
     function saveSetup() {
@@ -2353,6 +2426,7 @@
       saveSetup();
     }
 
+    // Update individual customizable parts
     function updateCustomColor(key, val) {
       state.presetName = 'custom';
       if (!state.customTheme) {
@@ -2554,12 +2628,12 @@
     function triggerCornerTransition(direction = 'next') {
       const card = document.getElementById('previewCard');
 
-      // 1. Exit animation
+      // Exit animation
       card.classList.remove('anim-enter');
       card.classList.add('anim-exit');
 
       setTimeout(() => {
-        // 2. Change account data pointer
+        // Change account data pointer
         if (direction === 'next') {
           currentIndex = (currentIndex + 1) % state.platforms.length;
         } else {
@@ -2567,7 +2641,7 @@
         }
         renderCardData();
 
-        // 3. Enter animation
+        // Enter animation
         card.classList.remove('anim-exit');
         card.classList.add('anim-enter');
 
@@ -2689,15 +2763,41 @@
       modal.style.display = cur === 'flex' ? 'none' : 'flex';
     }
 
-    // Download standalone HTML file with current state baked in
+    // Download standalone HTML file with current state baked in!
     function downloadAsHtml() {
-      // Bake current state into embedded script tag
-      const embeddedEl = document.getElementById('embeddedState');
-      if (embeddedEl) {
-        embeddedEl.textContent = JSON.stringify(state);
+      // Create an isolated state for this specific downloaded version
+      const bakedState = { 
+        ...state, 
+        fileId: 'file_' + Math.random().toString(36).substr(2, 9) 
+      };
+      
+      // Clone the document so we can strip dynamic elements, UI state flags, and notifications
+      const clone = document.documentElement.cloneNode(true);
+      
+      // Ensure the downloaded copy opens with editing mode active and no active OBS states
+      const bodyEl = clone.querySelector('body');
+      if (bodyEl) {
+        bodyEl.classList.remove('obs-mode');
+      }
+      
+      const toastEl = clone.querySelector('#obsModeToast');
+      if (toastEl) {
+        toastEl.remove();
       }
 
-      const docContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      // Bake the state directly into the embeddedState script tag
+      const embeddedEl = clone.querySelector('#embeddedState');
+      if (embeddedEl) {
+        embeddedEl.textContent = JSON.stringify(bakedState);
+      }
+
+      let docContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+
+      // Also directly bake/inject the state object into the JS variable definition
+      const stateRegex = /let\s+state\s*=\s*\{[\s\S]*?\};/;
+      const serializedState = `let state = ${JSON.stringify(bakedState, null, 2)};`;
+      docContent = docContent.replace(stateRegex, serializedState);
+
       const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
 
@@ -2719,6 +2819,5 @@
       syncUIFromState();
     });
   </script>
-
 </body>
 </html>
